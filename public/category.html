@@ -192,6 +192,7 @@
     <img src="logo-light.png" alt="Logo" class="logo" />
     <h1>Ad Runner</h1>
     <p class="subtitle">Dominant Age Category (Majority - 50%+)</p>
+    <p class="subtitle"><a href="stats.html" target="_blank" style="color:#bfdbfe;font-weight:600;">Open Statistics Dashboard</a></p>
     
     <div class="category-display">
       <div class="category-label">Current Category</div>
@@ -374,6 +375,25 @@
       return imageCache[cacheKey] || [];
     }
 
+    async function logAdImpression({ imagePath, category, gender }) {
+      try {
+        await fetch("/api/ad-impression", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            adPath: imagePath,
+            category: category || "common",
+            gender: gender || null,
+            userId: "guest",
+            screen: "ad-runner",
+            timestamp: new Date().toISOString()
+          })
+        });
+      } catch (error) {
+        console.error("Failed to log ad impression:", error);
+      }
+    }
+
     // Display a random image for a category
     async function displayImageForCategory(category, gender = null) {
       const imageList = await getImageList(category, gender);
@@ -394,6 +414,7 @@
         adImage.src = imagePath;
         adImage.style.display = 'block';
         adImage.classList.add('loaded', 'fade-in');
+        logAdImpression({ imagePath, category, gender });
         setTimeout(() => {
           adImage.classList.remove('fade-in');
         }, 500);
@@ -409,6 +430,7 @@
             adImage.src = nextPath;
             adImage.style.display = 'block';
             adImage.classList.add('loaded', 'fade-in');
+            logAdImpression({ imagePath: nextPath, category, gender });
             setTimeout(() => {
               adImage.classList.remove('fade-in');
             }, 500);

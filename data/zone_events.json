@@ -14,5 +14,1136 @@
     "event": "enter",
     "created_at": "2026-02-25T19:09:38.745Z",
     "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:29:18.147Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user21",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:29:21.702Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:30:09.584Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:30:13.322Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:30:17.300Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "user10",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:30:17.678Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:30:18.645Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:31:00.164Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:31:18.502Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user1",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:31:25.193Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user25",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:31:28.172Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:32:02.450Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:32:17.548Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:32:26.441Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:29.569Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:30.004Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:35.808Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:36.315Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:36.930Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:43.666Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:45.503Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:33:58.575Z",
+    "zone_category": "Fashion"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:37:41.161Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:37:53.685Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:37:59.697Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:38:02.610Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user10",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:38:03.518Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:38:12.428Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:38:16.868Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter",
+    "created_at": "2026-04-20T18:52:15.3135493Z",
+    "zone_category": "Electronics"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T18:53:04.0539783Z",
+    "zone_category": "Electronics",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T18:59:09.717Z",
+    "zone_category": "Fashion",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T19:16:50.047Z",
+    "zone_category": "Electronics",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T19:16:52.692Z",
+    "zone_category": "Fashion",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T19:16:52.693Z",
+    "zone_category": "Electronics",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Left Store",
+    "event": "enter_low_quality",
+    "created_at": "2026-04-20T19:21:41.969Z",
+    "zone_category": "Electronics",
+    "recognition_state": "low_quality"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Right Store",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T15:09:16.890Z",
+    "zone_category": null,
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_known_memory",
+    "created_at": "2026-05-10T15:18:11.657Z",
+    "zone_category": "Electronics",
+    "recognition_state": "known_memory"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T15:19:06.334Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T15:19:08.001Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T17:51:20.314Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user32",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-10T17:51:20.981Z",
+    "zone_category": "Sports",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T17:51:40.795Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T17:52:40.043Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T17:52:42.915Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T17:53:15.431Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-10T18:00:55.542Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T06:57:59.771Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T06:58:14.129Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:18:38.550Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user10",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:18:40.259Z",
+    "zone_category": "Electronics",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:18:47.663Z",
+    "zone_category": "Fashion",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:18:47.665Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:19:32.333Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:19:46.361Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:20:06.939Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:22:55.804Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:22:57.661Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:00.149Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:23:00.662Z",
+    "zone_category": "Sports",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:08.289Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:09.844Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:20.288Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:20.290Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:25.950Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:37.029Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:38.399Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:39.573Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:40.629Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:51.974Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:52.600Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:54.688Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:55.376Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:23:56.538Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:24:15.962Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:24:17.742Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:24:29.489Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:25:18.181Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:25:32.854Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user10",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:25:35.726Z",
+    "zone_category": "Fashion",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:25:59.380Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:26:58.835Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:27:08.829Z",
+    "zone_category": "Sports",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:27:08.832Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:27:11.850Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:28:11.722Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:03.260Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:06.363Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:13.777Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:19.085Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:22.631Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:24.373Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:26.959Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:36.421Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:40.481Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:45.731Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:45.735Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:47.325Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:50.542Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:29:50.544Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user6",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:30:03.963Z",
+    "zone_category": "Sports",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:06.614Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user6",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_known",
+    "created_at": "2026-05-11T07:30:12.805Z",
+    "zone_category": "Grocery",
+    "recognition_state": "known"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:20.016Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:25.409Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:25.412Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:26.539Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:28.348Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:29.997Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:33.599Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:33.601Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:37.714Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:40.926Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:30:45.819Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:11.367Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:12.572Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:21.368Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:30.578Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:32.046Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:32.051Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:33.546Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:36.988Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:38.512Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:40.378Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:40.381Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:45.135Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:50.056Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Right Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:31:51.987Z",
+    "zone_category": "Fashion",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Top Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-05-11T07:32:45.848Z",
+    "zone_category": "Electronics",
+    "recognition_state": "uncertain"
   }
 ]

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Statistics Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: radial-gradient(circle at top, #0b1220, #060a12); color: #e2e8f0; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    .stats-wrap { max-width: 1220px; margin: 1.2rem auto 2rem; padding: 0 1rem; overflow-x: hidden; }
+    .stats-header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .title-block h1 { font-size: 1.7rem; margin: 0 0 0.2rem; }
+    .title-block p { margin: 0; color: #94a3b8; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 0.8rem; }
+    .nav-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
+    .tab-btn { border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 0.6rem 0.95rem; cursor: pointer; transition: all .2s ease; }
+    .tab-btn:hover { border-color: #38bdf8; }
+    .tab-btn.active { background: linear-gradient(90deg, #0369a1, #0284c7); border-color: #0284c7; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 0.8rem; margin-bottom: 1rem; padding: 0.9rem; border: 1px solid #1e293b; border-radius: 12px; background: rgba(15, 23, 42, 0.7); }
+    .filters label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 0.35rem; color: #94a3b8; }
+    .filters input, .filters select, .filters button { width: 100%; min-width: 0; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; border-radius: 8px; padding: 0.5rem 0.6rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 0.8rem; margin-bottom: 1rem; }
+    .kpi { border: 1px solid #1e293b; border-radius: 12px; padding: 0.95rem; background: linear-gradient(165deg, rgba(15, 23, 42, 0.95), rgba(11, 18, 32, 0.95)); }
+    .kpi .label { color: #94a3b8; font-size: 0.84rem; }
+    .kpi .value { color: #f8fafc; font-size: 1.45rem; font-weight: 700; margin-top: 0.28rem; }
+    .panel { border: 1px solid #1e293b; border-radius: 12px; padding: 1rem; background: rgba(11, 18, 32, 0.9); margin-bottom: 1rem; overflow: hidden; }
+    .panel h3 { margin: 0 0 0.8rem; font-size: 1rem; }
+    .chart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+    .chart-box { height: 300px; position: relative; overflow: hidden; }
+    .chart-box canvas { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; display: block; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 620px; }
+    th, td { border-bottom: 1px solid #1e293b; padding: 0.5rem; text-align: left; }
+    @media (max-width: 900px) {
+      .chart-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 250px; }
+      .filters { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .filters { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stats-wrap">
+    <div class="stats-header">
+      <div class="title-block">
+        <h1>Statistics Dashboard</h1>
+        <p>Live reporting for user activity and ad performance</p>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Live Camera</a>
+        <a href="category.html" target="_blank">Ad Runner</a>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabUser" class="tab-btn active">User Activity</button>
+      <button id="tabAd" class="tab-btn">Ad-wise</button>
+    </div>
+
+    <div class="filters">
+      <label>Preset
+        <select id="preset">
+          <option value="day">Daily (last 24h)</option>
+          <option value="week">Weekly (last 7d)</option>
+          <option value="month">Monthly (last 30d)</option>
+          <option value="custom">Custom Range</option>
+        </select>
+      </label>
+      <label>Timezone
+        <select id="timezone"></select>
+      </label>
+      <label>Day
+        <input id="day" type="date" />
+      </label>
+      <label>From
+        <input id="from" type="datetime-local" />
+      </label>
+      <label>To
+        <input id="to" type="datetime-local" />
+      </label>
+      <label style="justify-content:flex-end;">
+        <button id="applyBtn" class="tab-btn active" type="button">Apply Filters</button>
+      </label>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="label">Active Users</div><div id="kpiUsers" class="value">0</div></div>
+      <div class="kpi"><div class="label">Zone Visits</div><div id="kpiVisits" class="value">0</div></div>
+      <div class="kpi"><div class="label">Ad Impressions</div><div id="kpiImpressions" class="value">0</div></div>
+      <div class="kpi"><div class="label">Unique Ads</div><div id="kpiUniqueAds" class="value">0</div></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel chart-box">
+        <h3 id="trendTitle">Trend<br></h3>
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="panel chart-box">
+        <h3 id="breakdownTitle">Breakdown<br></h3>
+        <canvas id="breakdownChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 id="detailTitle">Detailed Table</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Bucket / Name</th><th>Visits</th><th>Active Users</th><th>Impressions</th></tr></thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

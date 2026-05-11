@@ -1,0 +1,1754 @@
+[
+  {
+    "ad_path": "/asset/ads/common/test.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:27:35.5891332Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:29:50.757Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:09.594Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:12.597Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:15.597Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:18.604Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:28.136Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:31.153Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:34.137Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:37.151Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:40.163Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:43.170Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:46.172Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:30:49.152Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:00.436Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:03.438Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:28.176Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:31.202Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:45.170Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:48.164Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:48.166Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:51.173Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:31:54.170Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:01.900Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:04.844Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:07.851Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:10.860Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:13.869Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:16.877Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:26.872Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:29.874Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:42.840Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:45.837Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:32:48.848Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:02.004Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:05.012Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:08.993Z"
+  },
+  {
+    "ad_path": "/asset/ads/teen/Samsung-Galaxy-S25-FE-Arrives-in-Pakistan-.jpg",
+    "category": "Teen",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:12.027Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:15.015Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:18.023Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:21.025Z"
+  },
+  {
+    "ad_path": "/asset/ads/kids/3_4f6ac231-2ad0-4441-8386-5f189ed02279.webp",
+    "category": "Kids",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:24.041Z"
+  },
+  {
+    "ad_path": "/asset/ads/teen/diwlai-lama-extend.jpg",
+    "category": "Teen",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:27.063Z"
+  },
+  {
+    "ad_path": "/asset/ads/kids/3_4f6ac231-2ad0-4441-8386-5f189ed02279.webp",
+    "category": "Kids",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:30.046Z"
+  },
+  {
+    "ad_path": "/asset/ads/teen/diwlai-lama-extend.jpg",
+    "category": "Teen",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:33.055Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:36.062Z"
+  },
+  {
+    "ad_path": "/asset/ads/teen/Samsung-Galaxy-S25-FE-Arrives-in-Pakistan-.jpg",
+    "category": "Teen",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:39.061Z"
+  },
+  {
+    "ad_path": "/asset/ads/teen/Samsung-Galaxy-S25-FE-Arrives-in-Pakistan-.jpg",
+    "category": "Teen",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:39.062Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:42.067Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:45.100Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:48.078Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:51.096Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:54.096Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:33:57.105Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:00.111Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:03.133Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:18.965Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:21.921Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:24.937Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:27.935Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:30.948Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:38.528Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:41.540Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:44.560Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:34:54.679Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:35:26.832Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:35:29.833Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:35:32.843Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:13.482Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:16.464Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:19.469Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:22.479Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:25.480Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:28.489Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:31.511Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:34.513Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:37.519Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:40.524Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:43.533Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:46.541Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:52.562Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:55.560Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:55.566Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:36:58.570Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:01.571Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:04.610Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:07.582Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:10.602Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:14.602Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:17.557Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:35.777Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:38.789Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:41.831Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:44.802Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:51.597Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:54.634Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:37:57.605Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:00.634Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:03.653Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:06.627Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:09.640Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024 - Copy.webp",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:14.458Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:17.422Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:22.991Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:25.992Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:28.973Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:38:30.363Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:58:57.574Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:59:09.235Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T18:59:12.247Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:42.306Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:45.235Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:45.267Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:48.252Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:51.263Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:54.257Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:01:57.254Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:29:55.400Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:30:15.348Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:30:37.874Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:30:43.051Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:30:44.500Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:30:44.509Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:00.108Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:03.206Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:32.823Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/53095274eb808eb91fa5c16d415add41.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:35.616Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:38.583Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:41.580Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:44.562Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024 - Copy.webp",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:47.570Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:50.555Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:53.578Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:56.573Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:31:59.603Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:02.581Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:05.618Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/Zellbury-Winter-Collection-2024.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:08.770Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:11.597Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:32.463Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:35.443Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/53095274eb808eb91fa5c16d415add41.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:38.475Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:41.480Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:44.514Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:47.492Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/dfde7489d575d6aafc65535171a5d4dc.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:50.502Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:32:53.480Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:00.528Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:03.525Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:06.557Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:15.765Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:22.363Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/53095274eb808eb91fa5c16d415add41.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:25.414Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:28.370Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:31.403Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:36.751Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:39.756Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:44.431Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:53.084Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:33:56.132Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:08.916Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:11.905Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:14.878Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:17.848Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:20.898Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/watch_mag.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:23.928Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:31.003Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:34.007Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:37.030Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:40.020Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:43.046Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:51.195Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:56.813Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:59.804Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:34:59.825Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:02.817Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:05.799Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:08.825Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:11.810Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/images (1).jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:25.166Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:28.246Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:31.173Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:42.133Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:44.782Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:47.799Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:35:52.463Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:00.107Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:03.172Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:11.067Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:14.073Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:17.170Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024 - Copy.webp",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:20.095Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:23.122Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:26.123Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:29.106Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:32.774Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:35.095Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:35.118Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/53095274eb808eb91fa5c16d415add41.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:38.116Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:41.103Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:44.120Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:47.120Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/Sundaytimes-800x534-3.webp",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:50.777Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-04-20T19:36:53.364Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:14:23.717Z"
+  },
+  {
+    "ad_path": "/asset/ads/common/60370377c9126.jpg",
+    "category": "common",
+    "gender": null,
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:14:51.895Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/watch_mag.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:14:58.154Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:18:56.140Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:00.107Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/7098c12bc3d67af1af63744017cb1cbb31886589.jpg",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:03.301Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:04.115Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/female/Zellbury-Winter-Collection-2024.jpg",
+    "category": "Adults",
+    "gender": "female",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:07.689Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:10.714Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:11.105Z"
+  },
+  {
+    "ad_path": "/asset/ads/senior adults/images.jpg",
+    "category": "Senior Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:14.108Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/r-9500-headphone-ronin.jpg.webp",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:17.109Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:18.112Z"
+  },
+  {
+    "ad_path": "/asset/ads/adults/male/ENGINE-Winter-Sale-Biggest-Western-Wear-Sale-of-the-Year-2024.webp",
+    "category": "Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:22.110Z"
+  },
+  {
+    "ad_path": "/asset/ads/young adults/nike-shoes-instagram-ad-design-template-1a1d4813b7be15c671dfa492a053d37a_screen.jpg",
+    "category": "Young Adults",
+    "gender": "male",
+    "user_id": "guest",
+    "screen": "ad-runner",
+    "created_at": "2026-05-10T15:19:27.911Z"
+  }
+]

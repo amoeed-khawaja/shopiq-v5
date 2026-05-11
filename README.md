@@ -12,6 +12,7 @@ A real-time, browser-based face recognition system with age and gender estimatio
 - [Usage](#usage)
 - [Age Categories](#age-categories)
 - [API Endpoints](#api-endpoints)
+- [AI Ad Reinforcement Model](#-ai-ad-reinforcement-model)
 - [File Structure](#file-structure)
 - [Technologies Used](#technologies-used)
 - [How Face Recognition Works](#how-face-recognition-works)
@@ -249,6 +250,125 @@ Saves a face descriptor for a user.
   "usersCount": 2
 }
 ```
+
+## 🤖 AI Ad Reinforcement Model
+
+This project now includes an age-aware ad learning model in `ai/adReinforcementModel.js`.
+The model is designed to satisfy reinforcement-learning style behavior for ad serving:
+
+- It learns from historical data (offline training)
+- It updates after each feedback signal (online learning)
+- It balances exploration and exploitation when recommending ads
+
+### Goal
+
+Predict which ads are likely to perform best for each age group and continuously improve recommendations as new data arrives.
+
+### Data Used for Training
+
+The model trains on existing project data:
+
+- `users` (or `data/users.json`): user age category + interests
+- `ad_impressions` (or `data/ad_impressions.json`): which ad was shown
+- `zone_events` (or `data/zone_events.json`): post-impression behavior signal (proxy reward)
+
+### How the Model Works
+
+The model is a **contextual multi-armed bandit** with:
+
+- **Context**: age category (`kids`, `teen`, `young_adults`, `adults`, `senior_adults`, `unknown`)
+- **Action**: ad asset (`ad_path`)
+- **Reward**: score in range `[0, 1]` computed from behavior signals
+
+For each `(age_group, ad_path)` pair, the model keeps a Beta posterior:
+
+- `alpha` = accumulated positive reward
+- `beta` = accumulated non-reward
+
+These values are updated during training and feedback events:
+
+1. Initialize each ad arm with prior `alpha=1, beta=1`
+2. For each impression, compute reward using:
+   - age-group match bonus
+   - user interest-category match bonus
+   - positive follow-up zone event bonus (within 15 minutes)
+3. Clamp reward to `[0,1]` and update:
+   - `alpha += reward`
+   - `beta += (1 - reward)`
+
+### Recommendation Strategy (RL Behavior)
+
+At inference time (`/api/ai/recommend-ad`), the model uses **Thompson Sampling**:
+
+1. For each candidate ad in the age group, sample from `Beta(alpha, beta)`
+2. Rank by sampled score
+3. Return top-K ads
+
+This provides:
+
+- **Exploration**: uncertain ads are still sampled occasionally
+- **Exploitation**: high-performing ads are chosen more often
+- **Adaptation**: model improves as feedback is posted
+
+### Online Learning
+
+The endpoint `POST /api/ai/feedback` allows updating the model immediately with real rewards (e.g. click, dwell, conversion proxy):
+
+```json
+{
+  "userId": "user12",
+  "ageCategoryId": "young_adults",
+  "adPath": "/asset/ads/young adults/example.jpg",
+  "reward": 0.92,
+  "category": "Young Adults"
+}
+```
+
+This enables a continuous RL loop:
+
+1. Recommend ad
+2. Observe user response
+3. Send reward
+4. Improve next recommendation
+
+### Model Persistence
+
+The model is saved to:
+
+- `data/ad_reinforcement_model.json`
+
+It is:
+
+- loaded when server starts
+- bootstrap-trained if currently empty
+- re-trainable through API
+
+### AI Endpoints
+
+- `POST /api/ai/train-ad-model`  
+  Train/retrain model from full available history.
+- `GET /api/ai/trends-by-age?topK=5`  
+  Top ads and scores for each age group.
+- `GET /api/ai/recommend-ad?ageCategoryId=adults&topK=5`  
+  Get contextual recommendations.
+- `GET /api/ai/recommend-ad?userId=user1&topK=5`  
+  Resolve user age category automatically, then recommend.
+- `POST /api/ai/feedback`  
+  Update posterior with reward (`0..1`) for online learning.
+- `GET /api/ai/model-status`  
+  Inspect model health (`trainedAt`, samples, groups, metrics).
+
+### Why This Is Accurate in Practice
+
+Accuracy improves because the model:
+
+- trains on your real historical store behavior, not only static rules
+- uses age-group context and user interests
+- includes behavior-based reward proxies from zone interactions
+- keeps uncertainty estimates (Beta posterior) instead of naive counts
+- continuously adapts using live feedback
+
+For best results, connect reward to stronger outcomes (e.g., click-through, dwell time, cart activity, purchase proxy) and retrain periodically.
 
 ## 📁 File Structure
 

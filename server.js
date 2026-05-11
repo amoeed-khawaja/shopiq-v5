@@ -5,14 +5,22 @@ const fs = require("fs");
 const path = require("path");
 const fetch = require("node-fetch");
 const { createClient } = require("@supabase/supabase-js");
+const { AdReinforcementModel, normalizeAgeCategory } = require("./ai/adReinforcementModel");
 
 const app = express();
 const PORT = process.env.PORT || 3002;
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const MODELS_DIR = path.join(__dirname, "public", "models");
-const DATA_DIR = path.join(__dirname, "data");
+const SOURCE_DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = IS_VERCEL ? path.join("/tmp", "shopiq-demo-data") : SOURCE_DATA_DIR;
 const DATA_USERS_FILE = path.join(DATA_DIR, "users.json");
 const DATA_ZONE_EVENTS_FILE = path.join(DATA_DIR, "zone_events.json");
 const DATA_ZONES_FILE = path.join(DATA_DIR, "zones.json");
+const DATA_AD_IMPRESSIONS_FILE = path.join(DATA_DIR, "ad_impressions.json");
+const SOURCE_USERS_FILE = path.join(SOURCE_DATA_DIR, "users.json");
+const SOURCE_ZONE_EVENTS_FILE = path.join(SOURCE_DATA_DIR, "zone_events.json");
+const SOURCE_ZONES_FILE = path.join(SOURCE_DATA_DIR, "zones.json");
+const SOURCE_AD_IMPRESSIONS_FILE = path.join(SOURCE_DATA_DIR, "ad_impressions.json");
 const PUBLIC_USERS_LEGACY = path.join(__dirname, "public", "users.json");
 const SYNC_INTERVAL_MS = 3 * 60 * 1000; // 3 minutes
 
@@ -27,6 +35,11 @@ const supabase = useSupabase
 if (!useSupabase) {
   console.warn(
     "Supabase not configured (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY). DB sync disabled."
+  );
+}
+if (IS_VERCEL && !useSupabase) {
+  console.warn(
+    "Running on Vercel without Supabase. File writes will use /tmp and are ephemeral."
   );
 }
 
@@ -50,14 +63,46 @@ function normalizeUser(u) {
 let usersStore = [];
 let zoneEventsBuffer = [];
 let zonesStore = [];
+let adImpressionsBuffer = [];
+const adAiModel = new AdReinforcementModel(path.join(DATA_DIR, "ad_reinforcement_model.json"));
 
 function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
+function loadArrayFromFirstAvailable(paths) {
+  const seen = new Set();
+  for (const p of paths) {
+    if (!p || seen.has(p)) continue;
+    seen.add(p);
+    if (!fs.existsSync(p)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(p, "utf8"));
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      console.error("Load JSON array error for", p, e.message);
+    }
+  }
+  return null;
+}
+
+function nextUserIdFromIds(ids) {
+  const maxId = (ids || []).reduce((max, id) => {
+    const match = typeof id === "string" ? id.match(/^user(\d+)$/i) : null;
+    const num = match ? Number(match[1]) : 0;
+    return Number.isFinite(num) && num > max ? num : max;
+  }, 0);
+  return `user${maxId + 1}`;
+}
+
 function loadUsersFromFile() {
   ensureDataDir();
   if (!fs.existsSync(DATA_USERS_FILE)) {
+    const seeded = loadArrayFromFirstAvailable([SOURCE_USERS_FILE]);
+    if (seeded) {
+      usersStore = seeded.map(normalizeUser);
+      return;
+    }
     if (fs.existsSync(PUBLIC_USERS_LEGACY)) {
       try {
         const raw = JSON.parse(fs.readFileSync(PUBLIC_USERS_LEGACY, "utf8"));
@@ -91,14 +136,13 @@ function persistUsersToFile() {
 
 function loadZoneEventsFromFile() {
   ensureDataDir();
-  if (!fs.existsSync(DATA_ZONE_EVENTS_FILE)) {
-    zoneEventsBuffer = [];
-    return;
-  }
-  try {
-    const raw = JSON.parse(fs.readFileSync(DATA_ZONE_EVENTS_FILE, "utf8"));
-    zoneEventsBuffer = Array.isArray(raw) ? raw : [];
-  } catch (e) {
+  const loaded = loadArrayFromFirstAvailable([
+    DATA_ZONE_EVENTS_FILE,
+    SOURCE_ZONE_EVENTS_FILE,
+  ]);
+  if (loaded) {
+    zoneEventsBuffer = loaded;
+  } else {
     zoneEventsBuffer = [];
   }
 }
@@ -108,25 +152,79 @@ function persistZoneEventsToFile() {
   fs.writeFileSync(DATA_ZONE_EVENTS_FILE, JSON.stringify(zoneEventsBuffer, null, 2), "utf8");
 }
 
+function loadAdImpressionsFromFile() {
+  ensureDataDir();
+  const loaded = loadArrayFromFirstAvailable([
+    DATA_AD_IMPRESSIONS_FILE,
+    SOURCE_AD_IMPRESSIONS_FILE,
+  ]);
+  if (loaded) {
+    adImpressionsBuffer = loaded;
+  } else {
+    adImpressionsBuffer = [];
+  }
+}
+
+function persistAdImpressionsToFile() {
+  ensureDataDir();
+  fs.writeFileSync(DATA_AD_IMPRESSIONS_FILE, JSON.stringify(adImpressionsBuffer, null, 2), "utf8");
+}
+
 const DEFAULT_ZONES = [
-  { id: "zone1", slug: "zone1", name: "Left Store", store_name: "Tech Corner", zone_category: "Electronics", color: "rgba(74, 222, 128, 0.25)", stroke: "#4ade80", points: [[0, 0], [0.2, 0], [0.2, 1], [0, 1]] },
-  { id: "zone2", slug: "zone2", name: "Right Store", store_name: "Style Hub", zone_category: "Fashion", color: "rgba(59, 130, 246, 0.25)", stroke: "#3b82f6", points: [[0.8, 0], [1, 0], [1, 1], [0.8, 1]] },
+  {
+    id: "zone_top_left",
+    slug: "zone_top_left",
+    name: "Top Left Zone",
+    store_name: "Tech Corner",
+    zone_category: "Electronics",
+    color: "rgba(74, 222, 128, 0.25)",
+    stroke: "#4ade80",
+    points: [[0, 0], [0.245, 0], [0.245, 0.245], [0, 0.245]],
+  },
+  {
+    id: "zone_top_right",
+    slug: "zone_top_right",
+    name: "Top Right Zone",
+    store_name: "Style Hub",
+    zone_category: "Fashion",
+    color: "rgba(59, 130, 246, 0.25)",
+    stroke: "#3b82f6",
+    points: [[0.755, 0], [1, 0], [1, 0.245], [0.755, 0.245]],
+  },
+  {
+    id: "zone_bottom_left",
+    slug: "zone_bottom_left",
+    name: "Bottom Left Zone",
+    store_name: "Fresh Mart",
+    zone_category: "Grocery",
+    color: "rgba(245, 158, 11, 0.25)",
+    stroke: "#f59e0b",
+    points: [[0, 0.755], [0.245, 0.755], [0.245, 1], [0, 1]],
+  },
+  {
+    id: "zone_bottom_right",
+    slug: "zone_bottom_right",
+    name: "Bottom Right Zone",
+    store_name: "Fit Arena",
+    zone_category: "Sports",
+    color: "rgba(168, 85, 247, 0.25)",
+    stroke: "#a855f7",
+    points: [[0.755, 0.755], [1, 0.755], [1, 1], [0.755, 1]],
+  },
 ];
 
 function loadZonesFromFile() {
   ensureDataDir();
-  if (!fs.existsSync(DATA_ZONES_FILE)) {
-    zonesStore = DEFAULT_ZONES.slice();
-    persistZonesToFile();
+  const loaded = loadArrayFromFirstAvailable([DATA_ZONES_FILE, SOURCE_ZONES_FILE]);
+  if (loaded) {
+    zonesStore = loaded;
+    if (!fs.existsSync(DATA_ZONES_FILE) && !IS_VERCEL) {
+      persistZonesToFile();
+    }
     return;
   }
-  try {
-    const raw = JSON.parse(fs.readFileSync(DATA_ZONES_FILE, "utf8"));
-    zonesStore = Array.isArray(raw) ? raw : [];
-  } catch (e) {
-    console.error("Load zones.json error:", e.message);
-    zonesStore = [];
-  }
+  zonesStore = DEFAULT_ZONES.slice();
+  persistZonesToFile();
 }
 
 function persistZonesToFile() {
@@ -137,6 +235,8 @@ function persistZonesToFile() {
 loadUsersFromFile();
 loadZoneEventsFromFile();
 loadZonesFromFile();
+loadAdImpressionsFromFile();
+adAiModel.loadFromDisk();
 
 // Helper to download models if missing
 const MODEL_BASE =
@@ -238,19 +338,68 @@ app.get("/api/zones", (req, res) => {
 });
 
 // Always serve from file-first store (seamless; DB sync runs in background)
-app.get("/users.json", (req, res) => {
-  const result = usersStore.map((u) => ({
-    id: u.id,
-    descriptors: u.descriptors || [],
+async function getRecognitionUsers() {
+  if (!useSupabase) {
+    return usersStore.map((u) => ({
+      id: u.id,
+      descriptors: u.descriptors || [],
+    }));
+  }
+  const { data: users, error: usersError } = await supabase.from("users").select("id");
+  if (usersError) throw usersError;
+  const { data: descriptors, error: descriptorsError } = await supabase
+    .from("user_descriptors")
+    .select("user_id,descriptor")
+    .order("created_at", { ascending: true });
+  if (descriptorsError) throw descriptorsError;
+  const grouped = new Map();
+  for (const user of users || []) {
+    grouped.set(user.id, []);
+  }
+  for (const row of descriptors || []) {
+    const list = grouped.get(row.user_id) || [];
+    list.push(row.descriptor);
+    grouped.set(row.user_id, list);
+  }
+  return Array.from(grouped.entries()).map(([id, descriptorsList]) => ({
+    id,
+    descriptors: descriptorsList,
   }));
-  res.json(result);
+}
+
+app.get("/users.json", async (req, res) => {
+  try {
+    const result = await getRecognitionUsers();
+    res.json(result);
+  } catch (e) {
+    console.error("users.json error", e);
+    return res.status(500).json({ error: "users fetch failed" });
+  }
 });
 
-app.post("/save", (req, res) => {
+app.post("/save", async (req, res) => {
   try {
     const payload = req.body;
     if (!payload || !payload.id || !payload.descriptor) {
       return res.status(400).json({ error: "Invalid payload" });
+    }
+    if (IS_VERCEL && useSupabase) {
+      const now = new Date().toISOString();
+      const { error: userError } = await supabase.from("users").upsert(
+        {
+          id: payload.id,
+          created_at: now,
+          updated_at: now,
+        },
+        { onConflict: "id" }
+      );
+      if (userError) throw userError;
+      const { error: descriptorError } = await supabase.from("user_descriptors").insert({
+        user_id: payload.id,
+        descriptor: payload.descriptor,
+      });
+      if (descriptorError) throw descriptorError;
+      return res.json({ ok: true });
     }
     let existing = usersStore.find((u) => u.id === payload.id);
     const now = new Date().toISOString();
@@ -276,15 +425,47 @@ app.post("/save", (req, res) => {
   }
 });
 
-app.post("/api/zone-enter", (req, res) => {
+app.post("/api/zone-enter", async (req, res) => {
   try {
-    const { userId, zoneId, zoneName, timestamp } = req.body || {};
+    const { userId, zoneId, zoneName, timestamp, event, recognitionState } = req.body || {};
     const name = zoneName || zoneId || "zone";
     const ts = timestamp || new Date().toISOString();
-    console.log(`${userId || "user"} entered ${name} at ${ts}`);
+    const eventType =
+      typeof event === "string" && event.trim()
+        ? event.trim()
+        : `enter_${recognitionState || "unknown"}`;
+    console.log(`${userId || "user"} entered ${name} [${eventType}] at ${ts}`);
 
     const zone = zonesStore.find((z) => z.id === zoneId || z.slug === zoneId);
     const zone_category = zone ? zone.zone_category : null;
+    if (IS_VERCEL && useSupabase) {
+      const isUuid =
+        zoneId &&
+        typeof zoneId === "string" &&
+        /^[0-9a-f-]{36}$/i.test(zoneId);
+      const { error: zoneError } = await supabase.from("zone_events").insert({
+        user_id: userId || "guest",
+        zone_id: isUuid ? zoneId : null,
+        zone_name: name,
+        event: eventType,
+        created_at: ts,
+      });
+      if (zoneError) throw zoneError;
+      if (userId && userId !== "guest" && zone_category) {
+        const { error: interestError } = await supabase.from("user_interests").upsert(
+          {
+            user_id: userId,
+            category: zone_category,
+            zone_id: isUuid ? zoneId : null,
+            first_entered_at: ts,
+            created_at: ts,
+          },
+          { onConflict: "user_id,category", ignoreDuplicates: true }
+        );
+        if (interestError) throw interestError;
+      }
+      return res.json({ ok: true });
+    }
     if (userId && userId !== "guest" && zone_category) {
       const user = usersStore.find((u) => u.id === userId);
       if (user) {
@@ -304,9 +485,10 @@ app.post("/api/zone-enter", (req, res) => {
       user_id: userId || "guest",
       zone_id: isUuid ? zoneId : null,
       zone_name: name,
-      event: "enter",
+      event: eventType,
       created_at: ts,
       zone_category: zone_category || null,
+      recognition_state: recognitionState || null,
     });
     persistZoneEventsToFile();
     return res.json({ ok: true });
@@ -316,9 +498,23 @@ app.post("/api/zone-enter", (req, res) => {
   }
 });
 
-app.post("/register_new", (req, res) => {
+app.post("/register_new", async (req, res) => {
   try {
-    const newId = "user" + (usersStore.length + 1);
+    if (IS_VERCEL && useSupabase) {
+      const { data: users, error } = await supabase.from("users").select("id");
+      if (error) throw error;
+      const newId = nextUserIdFromIds((users || []).map((u) => u.id));
+      const now = new Date().toISOString();
+      const { error: insertError } = await supabase.from("users").insert({
+        id: newId,
+        age_category_id: null,
+        created_at: now,
+        updated_at: now,
+      });
+      if (insertError) throw insertError;
+      return res.json({ id: newId });
+    }
+    const newId = nextUserIdFromIds(usersStore.map((u) => u.id));
     const now = new Date().toISOString();
     usersStore.push({
       id: newId,
@@ -391,6 +587,371 @@ app.get("/api/ads/:category", (req, res) => {
   }
 });
 
+function parseTimeRange(req) {
+  const now = new Date();
+  const preset = req.query.preset || "day";
+  const fromQuery = req.query.from;
+  const toQuery = req.query.to;
+  const date = req.query.date; // yyyy-mm-dd
+
+  let from;
+  let to;
+  if (fromQuery && toQuery) {
+    from = new Date(fromQuery);
+    to = new Date(toQuery);
+  } else if (date) {
+    from = new Date(`${date}T00:00:00.000Z`);
+    to = new Date(`${date}T23:59:59.999Z`);
+  } else if (preset === "week") {
+    from = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    to = now;
+  } else if (preset === "month") {
+    from = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    to = now;
+  } else {
+    from = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    to = now;
+  }
+  return { from, to, preset };
+}
+
+function bucketForTimestamp(ts, preset) {
+  const d = new Date(ts);
+  if (preset === "month") {
+    return d.toISOString().slice(0, 10); // daily buckets
+  }
+  if (preset === "week") {
+    return d.toISOString().slice(0, 10); // daily buckets
+  }
+  return d.toISOString().slice(0, 13) + ":00"; // hourly buckets
+}
+
+function withinRange(isoTs, from, to) {
+  const t = new Date(isoTs).getTime();
+  return !Number.isNaN(t) && t >= from.getTime() && t <= to.getTime();
+}
+
+async function getZoneEventsInRange(from, to) {
+  if (!useSupabase) {
+    return zoneEventsBuffer.filter((e) => withinRange(e.created_at, from, to));
+  }
+  const { data, error } = await supabase
+    .from("zone_events")
+    .select("user_id,zone_name,event,created_at,zone_id")
+    .gte("created_at", from.toISOString())
+    .lte("created_at", to.toISOString())
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  const buffered = zoneEventsBuffer.filter((e) => withinRange(e.created_at, from, to));
+  return [...(data || []), ...buffered];
+}
+
+async function getAdImpressionsInRange(from, to) {
+  if (!useSupabase) {
+    return adImpressionsBuffer.filter((e) => withinRange(e.created_at, from, to));
+  }
+  const { data, error } = await supabase
+    .from("ad_impressions")
+    .select("ad_path,category,gender,user_id,screen,created_at")
+    .gte("created_at", from.toISOString())
+    .lte("created_at", to.toISOString())
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  const buffered = adImpressionsBuffer.filter((e) => withinRange(e.created_at, from, to));
+  return [...(data || []), ...buffered];
+}
+
+async function getUsersSnapshot() {
+  if (!useSupabase) {
+    return usersStore;
+  }
+  const { data: users, error: usersError } = await supabase
+    .from("users")
+    .select("id,age_category_id,created_at,updated_at");
+  if (usersError) throw usersError;
+
+  const { data: interests, error: interestsError } = await supabase
+    .from("user_interests")
+    .select("user_id,category");
+  if (interestsError) throw interestsError;
+
+  const interestMap = new Map();
+  for (const row of interests || []) {
+    const list = interestMap.get(row.user_id) || [];
+    list.push(row.category);
+    interestMap.set(row.user_id, list);
+  }
+
+  return (users || []).map((u) => ({
+    ...u,
+    descriptors: [],
+    interests: interestMap.get(u.id) || [],
+  }));
+}
+
+async function getAllZoneEvents() {
+  if (!useSupabase) return zoneEventsBuffer;
+  const { data, error } = await supabase
+    .from("zone_events")
+    .select("user_id,zone_name,event,created_at,zone_id")
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return [...(data || []), ...zoneEventsBuffer];
+}
+
+async function getAllAdImpressions() {
+  if (!useSupabase) return adImpressionsBuffer;
+  const { data, error } = await supabase
+    .from("ad_impressions")
+    .select("ad_path,category,gender,user_id,screen,created_at")
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return [...(data || []), ...adImpressionsBuffer];
+}
+
+app.post("/api/ad-impression", async (req, res) => {
+  try {
+    const {
+      adPath,
+      category = null,
+      gender = null,
+      userId = "guest",
+      screen = "ad-runner",
+      timestamp,
+    } = req.body || {};
+    if (!adPath) {
+      return res.status(400).json({ error: "adPath is required" });
+    }
+    if (IS_VERCEL && useSupabase) {
+      const { error } = await supabase.from("ad_impressions").insert({
+        ad_path: adPath,
+        category,
+        gender,
+        user_id: userId,
+        screen,
+        created_at: timestamp || new Date().toISOString(),
+      });
+      if (error) throw error;
+      return res.json({ ok: true });
+    }
+    const record = {
+      ad_path: adPath,
+      category,
+      gender,
+      user_id: userId,
+      screen,
+      created_at: timestamp || new Date().toISOString(),
+    };
+    adImpressionsBuffer.push(record);
+    persistAdImpressionsToFile();
+    return res.json({ ok: true });
+  } catch (e) {
+    console.error("Ad impression log error", e);
+    return res.status(500).json({ error: "log failed" });
+  }
+});
+
+app.get("/api/stats/user-activity", async (req, res) => {
+  try {
+    const { from, to, preset } = parseTimeRange(req);
+    const events = await getZoneEventsInRange(from, to);
+    const uniqueUsers = new Set(events.map((e) => e.user_id).filter((u) => u && u !== "guest"));
+    const byCategory = {};
+    const byBucket = {};
+    for (const ev of events) {
+      const category = ev.zone_category || ev.zone_name || "Uncategorized";
+      byCategory[category] = (byCategory[category] || 0) + 1;
+      const bucket = bucketForTimestamp(ev.created_at, preset);
+      if (!byBucket[bucket]) byBucket[bucket] = { visits: 0, uniqueUsers: new Set() };
+      byBucket[bucket].visits += 1;
+      if (ev.user_id && ev.user_id !== "guest") byBucket[bucket].uniqueUsers.add(ev.user_id);
+    }
+    const trend = Object.entries(byBucket)
+      .sort((a, b) => (a[0] > b[0] ? 1 : -1))
+      .map(([bucket, v]) => ({
+        bucket,
+        visits: v.visits,
+        activeUsers: v.uniqueUsers.size,
+      }));
+
+    return res.json({
+      from: from.toISOString(),
+      to: to.toISOString(),
+      preset,
+      totals: {
+        totalVisits: events.length,
+        totalActiveUsers: uniqueUsers.size,
+      },
+      categoryVisits: byCategory,
+      eventTypeVisits: events.reduce((acc, ev) => {
+        const key = ev.event || "enter_unknown";
+        acc[key] = (acc[key] || 0) + 1;
+        return acc;
+      }, {}),
+      trend,
+    });
+  } catch (e) {
+    console.error("User activity stats error", e);
+    return res.status(500).json({ error: "stats failed" });
+  }
+});
+
+app.get("/api/stats/ad-wise", async (req, res) => {
+  try {
+    const { from, to, preset } = parseTimeRange(req);
+    const impressions = await getAdImpressionsInRange(from, to);
+    const byAdPath = {};
+    const byCategory = {};
+    const byBucket = {};
+    for (const im of impressions) {
+      byAdPath[im.ad_path] = (byAdPath[im.ad_path] || 0) + 1;
+      const category = im.category || "common";
+      byCategory[category] = (byCategory[category] || 0) + 1;
+      const bucket = bucketForTimestamp(im.created_at, preset);
+      byBucket[bucket] = (byBucket[bucket] || 0) + 1;
+    }
+    const topAds = Object.entries(byAdPath)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 20)
+      .map(([adPath, count]) => ({ adPath, impressions: count }));
+    const trend = Object.entries(byBucket)
+      .sort((a, b) => (a[0] > b[0] ? 1 : -1))
+      .map(([bucket, impressionsCount]) => ({ bucket, impressions: impressionsCount }));
+
+    return res.json({
+      from: from.toISOString(),
+      to: to.toISOString(),
+      preset,
+      totals: {
+        totalImpressions: impressions.length,
+        uniqueAds: Object.keys(byAdPath).length,
+      },
+      byCategory,
+      topAds,
+      trend,
+    });
+  } catch (e) {
+    console.error("Ad-wise stats error", e);
+    return res.status(500).json({ error: "stats failed" });
+  }
+});
+
+app.get("/api/stats/overview", (req, res) => {
+  try {
+    const { from, to } = parseTimeRange(req);
+    Promise.all([getZoneEventsInRange(from, to), getAdImpressionsInRange(from, to)])
+      .then(([visits, impressions]) => {
+        const activeUsers = new Set(
+          visits
+            .map((e) => e.user_id)
+            .filter((id) => id && id !== "guest")
+        ).size;
+        return res.json({
+          from: from.toISOString(),
+          to: to.toISOString(),
+          totals: {
+            activeUsers,
+            zoneVisits: visits.length,
+            adImpressions: impressions.length,
+          },
+        });
+      })
+      .catch((err) => {
+        console.error("Overview stats error", err);
+        return res.status(500).json({ error: "stats failed" });
+      });
+  } catch (e) {
+    console.error("Overview stats error", e);
+    return res.status(500).json({ error: "stats failed" });
+  }
+});
+
+app.post("/api/ai/train-ad-model", async (req, res) => {
+  try {
+    const users = await getUsersSnapshot();
+    const impressions = await getAllAdImpressions();
+    const zoneEvents = await getAllZoneEvents();
+    const training = adAiModel.train({ users, impressions, zoneEvents });
+    return res.json({
+      ok: true,
+      message: "Ad reinforcement model trained successfully",
+      training,
+    });
+  } catch (e) {
+    console.error("AI model training error", e);
+    return res.status(500).json({ error: "training failed" });
+  }
+});
+
+app.get("/api/ai/trends-by-age", (req, res) => {
+  try {
+    const topK = Number(req.query.topK || 5);
+    return res.json({
+      ok: true,
+      ...adAiModel.trendsByAge({ topK: Number.isFinite(topK) ? topK : 5 }),
+    });
+  } catch (e) {
+    console.error("AI trends error", e);
+    return res.status(500).json({ error: "trends failed" });
+  }
+});
+
+app.get("/api/ai/recommend-ad", async (req, res) => {
+  try {
+    const userId = req.query.userId;
+    const ageCategoryIdFromQuery = req.query.ageCategoryId || req.query.ageGroup;
+    let resolvedAgeCategory = ageCategoryIdFromQuery || "unknown";
+
+    if ((!ageCategoryIdFromQuery || ageCategoryIdFromQuery === "unknown") && userId) {
+      const users = await getUsersSnapshot();
+      const user = users.find((u) => u.id === userId);
+      if (user?.age_category_id) resolvedAgeCategory = user.age_category_id;
+    }
+
+    const topK = Number(req.query.topK || 5);
+    const recommendation = adAiModel.recommend({
+      ageCategoryId: normalizeAgeCategory(resolvedAgeCategory),
+      topK: Number.isFinite(topK) ? topK : 5,
+    });
+    return res.json({ ok: true, ...recommendation });
+  } catch (e) {
+    console.error("AI recommend error", e);
+    return res.status(500).json({ error: "recommendation failed" });
+  }
+});
+
+app.post("/api/ai/feedback", (req, res) => {
+  try {
+    const { userId, ageCategoryId, adPath, reward, category } = req.body || {};
+    if (!adPath || reward === undefined || reward === null) {
+      return res.status(400).json({ error: "adPath and reward are required" });
+    }
+    const result = adAiModel.updateWithFeedback({
+      ageCategoryId: ageCategoryId || "unknown",
+      adPath,
+      reward,
+      category,
+    });
+    return res.json({
+      ok: true,
+      userId: userId || null,
+      update: result,
+    });
+  } catch (e) {
+    console.error("AI feedback error", e);
+    return res.status(500).json({ error: "feedback update failed" });
+  }
+});
+
+app.get("/api/ai/model-status", (req, res) => {
+  try {
+    return res.json({ ok: true, ...adAiModel.getStatus() });
+  } catch (e) {
+    console.error("AI status error", e);
+    return res.status(500).json({ error: "status failed" });
+  }
+});
+
 async function syncToSupabase() {
   if (!useSupabase) return;
   try {
@@ -438,10 +999,10 @@ async function syncToSupabase() {
         );
       }
     }
-    const toSync = zoneEventsBuffer.slice();
+    const zoneToSync = zoneEventsBuffer.slice();
     zoneEventsBuffer = [];
     persistZoneEventsToFile();
-    for (const ev of toSync) {
+    for (const ev of zoneToSync) {
       await supabase.from("zone_events").insert({
         user_id: ev.user_id,
         zone_id: ev.zone_id,
@@ -463,23 +1024,54 @@ async function syncToSupabase() {
         );
       }
     }
-    if (usersStore.length > 0 || toSync.length > 0 || zonesStore.length > 0) {
-      console.log("[Sync] DB updated: users=" + usersStore.length + ", zones=" + zonesStore.length + ", zone_events=" + toSync.length);
+    const adsToSync = adImpressionsBuffer.slice();
+    adImpressionsBuffer = [];
+    persistAdImpressionsToFile();
+    for (const im of adsToSync) {
+      await supabase.from("ad_impressions").insert({
+        ad_path: im.ad_path,
+        category: im.category,
+        gender: im.gender,
+        user_id: im.user_id,
+        screen: im.screen,
+        created_at: im.created_at,
+      });
+    }
+    if (
+      usersStore.length > 0 ||
+      zoneToSync.length > 0 ||
+      adsToSync.length > 0 ||
+      zonesStore.length > 0
+    ) {
+      console.log(
+        "[Sync] DB updated: users=" +
+          usersStore.length +
+          ", zones=" +
+          zonesStore.length +
+          ", zone_events=" +
+          zoneToSync.length +
+          ", ad_impressions=" +
+          adsToSync.length
+      );
     }
   } catch (e) {
     console.error("[Sync] Error:", e.message);
   }
 }
 
-// start server and download models if needed
-downloadIfMissing()
-  .catch((e) => console.error("Model download failed:", e))
-  .finally(() => {
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-      if (useSupabase) {
-        setInterval(syncToSupabase, SYNC_INTERVAL_MS);
-        console.log("DB sync every", SYNC_INTERVAL_MS / 60000, "minutes");
-      }
+if (require.main === module) {
+  // start server and download models if needed
+  downloadIfMissing()
+    .catch((e) => console.error("Model download failed:", e))
+    .finally(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        if (useSupabase) {
+          setInterval(syncToSupabase, SYNC_INTERVAL_MS);
+          console.log("DB sync every", SYNC_INTERVAL_MS / 60000, "minutes");
+        }
+      });
     });
-  });
+} else {
+  module.exports = app;
+}

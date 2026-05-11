@@ -1,22 +1,42 @@
 [
   {
-    "id": "zone1",
-    "name": "Left Store",
-    "slug": "zone1",
+    "id": "zone_top_left",
+    "name": "Top Left Zone",
+    "slug": "zone_top_left",
     "zone_category": "Electronics",
     "store_name": "Tech Corner",
     "color": "rgba(74, 222, 128, 0.25)",
     "stroke": "#4ade80",
-    "points": [[0, 0], [0.2, 0], [0.2, 1], [0, 1]]
+    "points": [[0, 0], [0.245, 0], [0.245, 0.245], [0, 0.245]]
   },
   {
-    "id": "zone2",
-    "name": "Right Store",
-    "slug": "zone2",
+    "id": "zone_top_right",
+    "name": "Top Right Zone",
+    "slug": "zone_top_right",
     "zone_category": "Fashion",
     "store_name": "Style Hub",
     "color": "rgba(59, 130, 246, 0.25)",
     "stroke": "#3b82f6",
-    "points": [[0.8, 0], [1, 0], [1, 1], [0.8, 1]]
+    "points": [[0.755, 0], [1, 0], [1, 0.245], [0.755, 0.245]]
+  },
+  {
+    "id": "zone_bottom_left",
+    "name": "Bottom Left Zone",
+    "slug": "zone_bottom_left",
+    "zone_category": "Grocery",
+    "store_name": "Fresh Mart",
+    "color": "rgba(245, 158, 11, 0.25)",
+    "stroke": "#f59e0b",
+    "points": [[0, 0.755], [0.245, 0.755], [0.245, 1], [0, 1]]
+  },
+  {
+    "id": "zone_bottom_right",
+    "name": "Bottom Right Zone",
+    "slug": "zone_bottom_right",
+    "zone_category": "Sports",
+    "store_name": "Fit Arena",
+    "color": "rgba(168, 85, 247, 0.25)",
+    "stroke": "#a855f7",
+    "points": [[0.755, 0.755], [1, 0.755], [1, 1], [0.755, 1]]
   }
 ]

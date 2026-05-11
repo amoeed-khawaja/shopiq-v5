@@ -1,35 +1,45 @@
 {
-    "rewrites": [
+  "buildCommand": "npm run vercel-build",
+  "functions": {
+    "api/server.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/save",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/register_new",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/users.json",
+      "destination": "/api/server"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/server"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
         {
-            "source": "/save",
-            "destination": "/api/save"
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
         },
         {
-            "source": "/register_new",
-            "destination": "/api/register_new"
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
         },
         {
-            "source": "/users.json",
-            "destination": "/api/users"
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type"
         }
-    ],
-    "headers": [
-        {
-            "source": "/api/(.*)",
-            "headers": [
-                {
-                    "key": "Access-Control-Allow-Origin",
-                    "value": "*"
-                },
-                {
-                    "key": "Access-Control-Allow-Methods",
-                    "value": "GET, POST, OPTIONS"
-                },
-                {
-                    "key": "Access-Control-Allow-Headers",
-                    "value": "Content-Type"
-                }
-            ]
-        }
-    ]
+      ]
+    }
+  ]
 }
