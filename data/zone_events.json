@@ -1145,5 +1145,41 @@
     "created_at": "2026-05-11T07:32:45.848Z",
     "zone_category": "Electronics",
     "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "guest",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-06-03T18:17:04.678Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_known_memory",
+    "created_at": "2026-06-03T18:19:08.582Z",
+    "zone_category": "Sports",
+    "recognition_state": "known_memory"
+  },
+  {
+    "user_id": "user33",
+    "zone_id": null,
+    "zone_name": "Bottom Left Zone",
+    "event": "enter_uncertain",
+    "created_at": "2026-06-03T18:25:18.245Z",
+    "zone_category": "Grocery",
+    "recognition_state": "uncertain"
+  },
+  {
+    "user_id": "user30",
+    "zone_id": null,
+    "zone_name": "Bottom Right Zone",
+    "event": "enter_known_memory",
+    "created_at": "2026-06-03T18:25:23.045Z",
+    "zone_category": "Sports",
+    "recognition_state": "known_memory"
   }
 ]

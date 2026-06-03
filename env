@@ -1,8 +1,0 @@
-# Server
-PORT=3002
-
-# Supabase (when you connect the app)
-SUPABASE_URL=https://oyaxecbxdapogpvqokbi.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95YXhlY2J4ZGFwb2dwdnFva2JpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2ODI5MjQsImV4cCI6MjA4NzI1ODkyNH0.T0voUY41JL1E2Se6dJ2CrLUJm9y30Nr3EC-eP__POc0
-# Optional: for server-side writes (users, zone_events, etc.)
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95YXhlY2J4ZGFwb2dwdnFva2JpIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTY4MjkyNCwiZXhwIjoyMDg3MjU4OTI0fQ.7-AKnu6YbDghCMD7SBk5crkmZ1Tzq6UUIpEDHL9qaFw

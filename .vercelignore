@@ -2,5 +2,9 @@ node_modules
 .git
 .env
 .env.local
+.env.*.local
 *.log
-
+.DS_Store
+FACULTY_PRESENTATION.md
+migrations
+agent-transcripts

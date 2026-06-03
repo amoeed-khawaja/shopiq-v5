@@ -14,15 +14,83 @@ const kpiUniqueAds = document.getElementById("kpiUniqueAds");
 const detailBody = document.getElementById("detailBody");
 const detailTitle = document.getElementById("detailTitle");
 const trendTitle = document.getElementById("trendTitle");
+const trendSubtitle = document.getElementById("trendSubtitle");
+const trendChartCard = document.getElementById("trendChartCard");
 const breakdownTitle = document.getElementById("breakdownTitle");
+const breakdownSubtitle = document.getElementById("breakdownSubtitle");
 const trendCanvas = document.getElementById("trendChart");
 const breakdownCanvas = document.getElementById("breakdownChart");
+const breakdownChartWrap = document.getElementById("breakdownChartWrap");
+const breakdownTooltipEl = document.getElementById("breakdownTooltip");
+const breakdownLegendEl = document.getElementById("breakdownLegend");
+let breakdownEntriesCache = [];
+let breakdownTooltipTimer = null;
+let breakdownHoverIndex = -1;
+
+function hexToRgba(hex, alpha) {
+  const h = String(hex || "").replace("#", "");
+  if (h.length !== 6) return hex;
+  const n = parseInt(h, 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function breakdownSliceColor(index, chart) {
+  const base = BREAKDOWN_COLORS[index % BREAKDOWN_COLORS.length];
+  const active = chart?.getActiveElements?.() || [];
+  if (!active.length) return base;
+  return active[0].index === index ? base : hexToRgba(base, 0.38);
+}
+const BREAKDOWN_COLORS = [
+  "#38bdf8",
+  "#22c55e",
+  "#f59e0b",
+  "#a78bfa",
+  "#f43f5e",
+  "#06b6d4",
+  "#84cc16",
+  "#eab308",
+];
 
 let mode = "user";
 let trendChartInstance = null;
 let breakdownChartInstance = null;
-const ALL_TIME_FROM = "2000-01-01T00:00:00.000Z";
 
+const CHART_FONT = { family: "Inter, Segoe UI, sans-serif", size: 11 };
+const CHART_TOOLTIP = {
+  backgroundColor: "rgba(8, 14, 26, 0.96)",
+  titleColor: "#f8fafc",
+  bodyColor: "#cbd5e1",
+  borderColor: "rgba(71, 85, 105, 0.55)",
+  borderWidth: 1,
+  padding: 12,
+  cornerRadius: 10,
+  titleFont: { size: 12, weight: "600" },
+  bodyFont: { size: 11 },
+  displayColors: true,
+  boxPadding: 6,
+};
+
+const trendAreaGradient = {
+  id: "trendAreaGradient",
+  beforeDatasetsDraw(chart, _args, opts) {
+    const { ctx, chartArea } = chart;
+    const dataset = chart.data.datasets[0];
+    if (!chartArea || !dataset) return;
+    const isUser = opts?.variant === "user";
+    const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+    if (isUser) {
+      gradient.addColorStop(0, "rgba(56, 189, 248, 0.38)");
+      gradient.addColorStop(1, "rgba(56, 189, 248, 0.02)");
+    } else {
+      gradient.addColorStop(0, "rgba(251, 191, 36, 0.36)");
+      gradient.addColorStop(1, "rgba(251, 191, 36, 0.02)");
+    }
+    dataset.backgroundColor = gradient;
+  },
+};
 function initTimezones() {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   const options = ["UTC", tz, "Africa/Lagos", "Europe/London", "America/New_York"];
@@ -32,9 +100,24 @@ function initTimezones() {
     .join("");
 }
 
+const filtersForm = document.getElementById("filtersForm");
+
 function activeTab() {
-  tabUser.classList.toggle("active", mode === "user");
-  tabAd.classList.toggle("active", mode === "ad");
+  const isUser = mode === "user";
+  tabUser.classList.toggle("active", isUser);
+  tabAd.classList.toggle("active", !isUser);
+  tabUser.setAttribute("aria-selected", isUser ? "true" : "false");
+  tabAd.setAttribute("aria-selected", !isUser ? "true" : "false");
+}
+
+function syncFiltersLayout() {
+  if (!filtersForm || !presetEl) return;
+  filtersForm.classList.toggle("filters--custom", presetEl.value === "custom");
+}
+
+function initFiltersUI() {
+  syncFiltersLayout();
+  presetEl?.addEventListener("change", syncFiltersLayout);
 }
 
 function toIso(localValue) {
@@ -60,34 +143,42 @@ function buildQuery() {
   return p.toString();
 }
 
-function renderTableRows(rows, type) {
+const detailHead = document.getElementById("detailHead");
+
+function setTableHeaders(headers) {
+  if (!detailHead) return;
+  detailHead.innerHTML = `<tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+}
+
+function setKpiVisibility(isUserMode) {
+  const show = (el, visible) => {
+    if (el?.parentElement) el.parentElement.style.display = visible ? "" : "none";
+  };
+  show(kpiUsers, true);
+  show(kpiVisits, true);
+  show(kpiImpressions, !isUserMode);
+  show(kpiUniqueAds, !isUserMode);
+}
+
+function renderTableRows(rows, columns) {
   detailBody.innerHTML = "";
+  const colCount = columns.length;
   if (!rows || rows.length === 0) {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td colspan="4">No data for selected filters</td>`;
+    tr.innerHTML = `<td colspan="${colCount}">No data for selected filters</td>`;
     detailBody.appendChild(tr);
     return;
   }
   rows.forEach((r) => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${r.bucket || r.name || "-"}</td>
-      <td>${r.visits ?? "-"}</td>
-      <td>${r.activeUsers ?? "-"}</td>
-      <td>${r.impressions ?? "-"}</td>
-    `;
+    tr.innerHTML = columns
+      .map((col) => {
+        const val = r[col.key];
+        return `<td>${val ?? "-"}</td>`;
+      })
+      .join("");
     detailBody.appendChild(tr);
   });
-}
-
-function renderTopAdsAsRows(rows) {
-  const mapped = (rows || []).map((row) => ({
-    name: row.adPath,
-    visits: "-",
-    activeUsers: "-",
-    impressions: row.impressions,
-  }));
-  renderTableRows(mapped, "ad");
 }
 
 function destroyCharts() {
@@ -99,101 +190,315 @@ function destroyCharts() {
     breakdownChartInstance.destroy();
     breakdownChartInstance = null;
   }
+  if (breakdownLegendEl) breakdownLegendEl.innerHTML = "";
+  hideBreakdownTooltip();
 }
 
-function createTrendChart(rows, type) {
+function shortAdLabel(adPath, maxLen = 32) {
+  const full = adPath || "Unknown";
+  const name = full.split("/").pop() || full;
+  return name.length > maxLen ? `${name.slice(0, maxLen)}…` : name;
+}
+
+function createAdRunsChart(topAds) {
   if (!trendCanvas || typeof Chart === "undefined") return;
-  const safeRows = rows && rows.length ? rows : [{ bucket: "No data", visits: 0, activeUsers: 0, impressions: 0 }];
-  const labels =
-    type === "ads"
-      ? safeRows.map((r) => r.adLabel || r.name || "-")
-      : safeRows.map((r) => r.bucket || r.name || "-");
-  const datasets =
-    type === "ads"
-      ? [
-          {
-            label: "Ad Runs",
-            data: safeRows.map((r) => Number(r.impressions) || 0),
-            borderColor: "#f59e0b",
-            backgroundColor: "rgba(245, 158, 11, 0.45)",
-            borderWidth: 1,
-            borderRadius: 6,
-          },
-        ]
-      : [
-          {
-            label: "Impressions",
-            data: safeRows.map((r) => Number(r.impressions) || 0),
-            borderColor: "#f59e0b",
-            backgroundColor: "rgba(245, 158, 11, 0.25)",
-            fill: true,
-            tension: 0.35,
-          },
-        ];
+  const rows = (topAds || []).slice(0, 12);
+  const safeRows = rows.length ? rows : [{ adPath: "No ads", impressions: 0 }];
+  const labels = safeRows.map((r) => shortAdLabel(r.adPath));
+  const values = safeRows.map((r) => Number(r.impressions) || 0);
+  const barColors = safeRows.map((_, i) => {
+    const base = BREAKDOWN_COLORS[i % BREAKDOWN_COLORS.length];
+    return hexToRgba(base, 0.88);
+  });
 
   trendChartInstance = new Chart(trendCanvas, {
-    type: type === "ads" ? "bar" : "line",
-    data: { labels, datasets },
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Times run",
+          data: values,
+          backgroundColor: barColors,
+          borderColor: barColors.map((c) => c.replace("0.88", "1")),
+          borderWidth: 1,
+          borderRadius: 6,
+          borderSkipped: false,
+          maxBarThickness: 22,
+        },
+      ],
+    },
     options: {
+      indexAxis: "y",
       responsive: true,
       maintainAspectRatio: false,
-      layout: { padding: { top: 12, right: 10, bottom: 4, left: 6 } },
-      interaction: { mode: "index", intersect: false },
+      layout: { padding: { top: 4, right: 16, bottom: 4, left: 4 } },
+      interaction: { mode: "nearest", intersect: false, axis: "y" },
+      animation: { duration: 420, easing: "easeOutQuart" },
       plugins: {
-        legend: {
-          position: "bottom",
-          align: "start",
-          labels: {
-            color: "#cbd5e1",
-            boxWidth: 10,
-            boxHeight: 6,
-            padding: 8,
-            usePointStyle: true,
-            pointStyle: "circle",
-            font: { size: 11 },
-          },
-        },
+        legend: { display: false },
         tooltip: {
-          enabled: true,
+          ...CHART_TOOLTIP,
           callbacks: {
+            title(items) {
+              const idx = items[0]?.dataIndex ?? 0;
+              const row = safeRows[idx];
+              return row?.adPath ? shortAdLabel(row.adPath, 48) : "Ad";
+            },
             label(context) {
               const value =
-                typeof context.parsed?.y === "number"
-                  ? context.parsed.y
-                  : context.parsed;
-              return `${context.dataset.label}: ${value}`;
+                typeof context.parsed?.x === "number"
+                  ? context.parsed.x
+                  : Number(context.raw) || 0;
+              return ` Times run: ${value.toLocaleString()}`;
             },
           },
         },
       },
       scales: {
         x: {
+          beginAtZero: true,
+          border: { display: false },
+          grid: { color: "rgba(51, 65, 85, 0.35)", drawTicks: false },
           ticks: {
-            color: "#94a3b8",
-            maxRotation: type === "ads" ? 25 : 0,
-            minRotation: 0,
-            autoSkip: true,
-            maxTicksLimit: type === "ads" ? 10 : 5,
-            font: { size: 10 },
+            color: "#64748b",
+            precision: 0,
+            font: CHART_FONT,
+            padding: 6,
           },
-          grid: { color: "rgba(148,163,184,0.15)" },
+          title: {
+            display: true,
+            text: "Times run",
+            color: "#64748b",
+            font: { size: 10, weight: "500" },
+          },
         },
         y: {
-          beginAtZero: true,
-          ticks: { color: "#94a3b8", precision: 0, font: { size: 10 } },
-          grid: { color: "rgba(148,163,184,0.15)" },
+          border: { display: false },
+          grid: { display: false },
+          ticks: {
+            color: "#cbd5e1",
+            font: { size: 10 },
+            autoSkip: false,
+          },
         },
       },
     },
+  });
+  requestAnimationFrame(() => trendChartInstance?.resize());
+}
+
+function createTrendChart(rows, type) {
+  if (!trendCanvas || typeof Chart === "undefined") return;
+  const isUserTrend = type === "user";
+  const accent = isUserTrend ? "#38bdf8" : "#fbbf24";
+  const safeRows =
+    rows && rows.length
+      ? rows
+      : [{ bucket: "No data", visits: 0, impressions: 0 }];
+  const labels = safeRows.map((r) => r.bucket || r.name || "-");
+  const datasets = [
+    {
+      label: isUserTrend ? "Zone Visits" : "Impressions",
+      data: safeRows.map((r) =>
+        Number(isUserTrend ? r.visits : r.impressions) || 0
+      ),
+      borderColor: accent,
+      backgroundColor: "rgba(56, 189, 248, 0.2)",
+      fill: true,
+      tension: 0.4,
+      borderWidth: 2.5,
+      pointRadius: 0,
+      pointHoverRadius: 6,
+      pointHitRadius: 18,
+      pointBackgroundColor: accent,
+      pointBorderColor: "#0f172a",
+      pointBorderWidth: 2,
+      pointHoverBorderWidth: 2,
+      pointHoverBackgroundColor: "#fff",
+    },
+  ];
+
+  trendChartInstance = new Chart(trendCanvas, {
+    type: "line",
+    data: { labels, datasets },
+    plugins: [trendAreaGradient],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { top: 8, right: 12, bottom: 0, left: 4 } },
+      interaction: { mode: "index", intersect: false },
+      animation: { duration: 480, easing: "easeOutQuart" },
+      plugins: {
+        trendAreaGradient: { variant: isUserTrend ? "user" : "ad" },
+        legend: {
+          display: true,
+          position: "bottom",
+          align: "start",
+          labels: {
+            color: "#94a3b8",
+            boxWidth: 8,
+            boxHeight: 8,
+            padding: 14,
+            usePointStyle: true,
+            pointStyle: "circle",
+            font: CHART_FONT,
+          },
+        },
+        tooltip: {
+          ...CHART_TOOLTIP,
+          callbacks: {
+            title(items) {
+              return items[0]?.label || "";
+            },
+            label(context) {
+              const value =
+                typeof context.parsed?.y === "number"
+                  ? context.parsed.y
+                  : context.parsed;
+              return ` ${context.dataset.label}: ${value.toLocaleString()}`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          border: { display: false },
+          grid: { display: false },
+          ticks: {
+            color: "#64748b",
+            maxRotation: 0,
+            autoSkip: true,
+            maxTicksLimit: 7,
+            font: CHART_FONT,
+            padding: 6,
+          },
+        },
+        y: {
+          beginAtZero: true,
+          border: { display: false },
+          grid: { color: "rgba(51, 65, 85, 0.35)", drawTicks: false },
+          ticks: {
+            color: "#64748b",
+            precision: 0,
+            font: CHART_FONT,
+            padding: 8,
+          },
+        },
+      },
+    },
+  });
+  requestAnimationFrame(() => trendChartInstance?.resize());
+}
+
+function breakdownPercent(value, total) {
+  if (!total) return "0%";
+  return `${((value / total) * 100).toFixed(1)}%`;
+}
+
+function hideBreakdownTooltip() {
+  clearTimeout(breakdownTooltipTimer);
+  breakdownTooltipTimer = null;
+  breakdownHoverIndex = -1;
+  if (!breakdownTooltipEl) return;
+  breakdownTooltipEl.classList.remove("visible");
+  breakdownTooltipEl.setAttribute("aria-hidden", "true");
+}
+
+function showBreakdownTooltipAtSlice(index) {
+  if (!breakdownChartInstance || index < 0) return;
+  const meta = breakdownChartInstance.getDatasetMeta(0);
+  const arc = meta?.data?.[index];
+  const pos = arc?.tooltipPosition?.() || { x: 110, y: 110 };
+  showBreakdownTooltip({ x: pos.x, y: pos.y }, [{ index }]);
+}
+
+function scheduleBreakdownTooltip(index) {
+  clearTimeout(breakdownTooltipTimer);
+  breakdownTooltipEl?.classList.remove("visible");
+  breakdownTooltipTimer = setTimeout(() => {
+    showBreakdownTooltipAtSlice(index);
+  }, 220);
+}
+
+function showBreakdownTooltip(event, activeElements) {
+  if (!breakdownTooltipEl || !breakdownChartWrap) return;
+  if (!activeElements?.length) {
+    hideBreakdownTooltip();
+    return;
+  }
+  const idx = activeElements[0].index;
+  const entry = breakdownEntriesCache[idx];
+  if (!entry) {
+    hideBreakdownTooltip();
+    return;
+  }
+  const [label, rawValue] = entry;
+  const value = Number(rawValue) || 0;
+  const sum = breakdownEntriesCache.reduce((s, [, v]) => s + Number(v || 0), 0);
+  breakdownTooltipEl.innerHTML = `
+    <div class="breakdown-tooltip-title">${label}</div>
+    <div>Count: ${value}</div>
+    <div>Share: ${breakdownPercent(value, sum)}</div>
+  `;
+  const x = typeof event.x === "number" ? event.x : 0;
+  const y = typeof event.y === "number" ? event.y : 0;
+  const wrapWidth = breakdownChartWrap.clientWidth || 220;
+  const wrapHeight = breakdownChartWrap.clientHeight || 220;
+  const pad = 12;
+  const maxLeft = Math.max(8, wrapWidth - 150);
+  breakdownTooltipEl.style.left = `${Math.min(Math.max(x + pad, 8), maxLeft)}px`;
+  breakdownTooltipEl.style.top = `${Math.min(Math.max(y - 8, 8), wrapHeight - 72)}px`;
+  breakdownTooltipEl.classList.add("visible");
+  breakdownTooltipEl.setAttribute("aria-hidden", "false");
+}
+
+function renderBreakdownLegend(entries) {
+  if (!breakdownLegendEl) return;
+  const sum = entries.reduce((acc, [, value]) => acc + Number(value || 0), 0);
+  breakdownLegendEl.innerHTML = entries
+    .map(([label, value], i) => {
+      const count = Number(value || 0);
+      const color = BREAKDOWN_COLORS[i % BREAKDOWN_COLORS.length];
+      return `
+        <div class="breakdown-legend-item" data-slice-index="${i}">
+          <span class="breakdown-legend-swatch" style="background:${color}"></span>
+          <span class="breakdown-legend-label">${label}</span>
+          <span class="breakdown-legend-meta">${breakdownPercent(count, sum)} · ${count.toLocaleString()}</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  breakdownLegendEl.querySelectorAll(".breakdown-legend-item").forEach((el) => {
+    const index = Number(el.dataset.sliceIndex);
+    el.addEventListener("mouseenter", () => {
+      if (!breakdownChartInstance || Number.isNaN(index)) return;
+      breakdownHoverIndex = index;
+      breakdownChartInstance.setActiveElements([{ datasetIndex: 0, index }]);
+      breakdownChartInstance.update("active");
+      scheduleBreakdownTooltip(index);
+      el.classList.add("is-hovered");
+    });
+    el.addEventListener("mouseleave", () => {
+      el.classList.remove("is-hovered");
+      if (!breakdownChartInstance) return;
+      breakdownChartInstance.setActiveElements([]);
+      breakdownChartInstance.update("active");
+      hideBreakdownTooltip();
+    });
   });
 }
 
 function createBreakdownChart(mapObj) {
   if (!breakdownCanvas || typeof Chart === "undefined") return;
+  hideBreakdownTooltip();
   const rawEntries = Object.entries(mapObj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const entries = rawEntries.length ? rawEntries : [["No Data", 1]];
+  breakdownEntriesCache = entries;
   const labels = entries.map((e) => e[0]);
-  const values = entries.map((e) => e[1]);
+  const values = entries.map((e) => Number(e[1]) || 0);
+  renderBreakdownLegend(entries);
 
   breakdownChartInstance = new Chart(breakdownCanvas, {
     type: "doughnut",
@@ -202,65 +507,77 @@ function createBreakdownChart(mapObj) {
       datasets: [
         {
           data: values,
-          backgroundColor: ["#38bdf8", "#22c55e", "#f59e0b", "#a78bfa", "#f43f5e", "#06b6d4", "#84cc16", "#eab308"],
+          backgroundColor: (ctx) => breakdownSliceColor(ctx.dataIndex, ctx.chart),
           borderColor: "#0b1220",
           borderWidth: 2,
+          hoverBorderWidth: 4,
+          hoverBorderColor: "#ffffff",
         },
       ],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      radius: "78%",
-      cutout: "64%",
-      layout: { padding: { top: 12, right: 8, bottom: 2, left: 8 } },
-      interaction: { mode: "nearest", intersect: true },
-      plugins: {
-        legend: {
-          position: "bottom",
-          align: "start",
-          labels: {
-            color: "#cbd5e1",
-            boxWidth: 10,
-            boxHeight: 6,
-            padding: 8,
-            usePointStyle: true,
-            pointStyle: "circle",
-            font: { size: 11 },
+      radius: "88%",
+      cutout: "50%",
+      layout: { padding: 14 },
+      interaction: { mode: "nearest", intersect: false },
+      events: ["mousemove", "mouseout", "click", "touchstart", "touchmove"],
+      animation: {
+        duration: 280,
+        easing: "easeOutQuart",
+      },
+      transitions: {
+        active: {
+          animation: {
+            duration: 220,
+            easing: "easeOutQuart",
           },
         },
-        tooltip: {
-          enabled: true,
-          callbacks: {
-            label(context) {
-              const label = context.label || "Category";
-              const value = context.parsed || 0;
-              return `${label}: ${value}`;
-            },
+        hide: {
+          animation: {
+            duration: 180,
+            easing: "easeInQuart",
           },
         },
       },
+      elements: {
+        arc: {
+          hoverOffset: 22,
+          borderAlign: "center",
+        },
+      },
+      onHover(event, activeElements) {
+        if (!event.native || event.native.type === "mouseout" || !activeElements?.length) {
+          if (breakdownChartInstance) {
+            breakdownChartInstance.setActiveElements([]);
+          }
+          hideBreakdownTooltip();
+          return;
+        }
+        const index = activeElements[0].index;
+        if (index === breakdownHoverIndex) return;
+        breakdownHoverIndex = index;
+        scheduleBreakdownTooltip(index);
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+      },
     },
   });
-}
 
-async function fetchOverallTrend(type) {
-  const params = new URLSearchParams({
-    preset: "month",
-    from: ALL_TIME_FROM,
-    to: new Date().toISOString(),
-    timezone: timezoneEl.value || "UTC",
-  });
-  const endpoint =
-    type === "user"
-      ? `/api/stats/user-activity?${params.toString()}`
-      : `/api/stats/ad-wise?${params.toString()}`;
-  const response = await fetch(endpoint);
-  if (!response.ok) {
-    throw new Error(`Failed to load ${type} overall trend`);
+  if (breakdownChartWrap && !breakdownChartWrap.dataset.hoverBound) {
+    breakdownChartWrap.dataset.hoverBound = "1";
+    breakdownChartWrap.addEventListener("mouseleave", () => {
+      if (breakdownChartInstance) breakdownChartInstance.setActiveElements([]);
+      hideBreakdownTooltip();
+    });
   }
-  const data = await response.json();
-  return data.trend || [];
+  requestAnimationFrame(() => {
+    breakdownChartInstance?.resize();
+    trendChartInstance?.resize();
+  });
 }
 
 async function loadOverview() {
@@ -273,67 +590,71 @@ async function loadOverview() {
   kpiImpressions.textContent = data.totals?.adImpressions || 0;
 }
 
+function setTrendChartMode(modeKind) {
+  if (!trendChartCard) return;
+  trendChartCard.classList.remove("chart-card--trend", "chart-card--ads");
+  trendChartCard.classList.add(
+    modeKind === "ads" ? "chart-card--ads" : "chart-card--trend"
+  );
+}
+
 async function loadUserActivity() {
+  setKpiVisibility(true);
+  setTrendChartMode("trend");
   const qs = buildQuery();
   const response = await fetch(`/api/stats/user-activity?${qs}`);
   if (!response.ok) throw new Error("Failed to load user activity");
   const data = await response.json();
-  const adResponse = await fetch(`/api/stats/ad-wise?${qs}`);
-  if (!adResponse.ok) throw new Error("Failed to load ad-wise stats for ad run graph");
-  const adData = await adResponse.json();
   kpiUsers.textContent = data.totals?.totalActiveUsers || 0;
   kpiVisits.textContent = data.totals?.totalVisits || 0;
-  kpiImpressions.textContent = adData.totals?.totalImpressions || 0;
-  kpiUniqueAds.textContent = adData.totals?.uniqueAds || 0;
   detailTitle.textContent = "User Activity Trends";
-  trendTitle.innerHTML = "Ad Runs by Ad (Selected Timeframe)<br>";
-  breakdownTitle.innerHTML = "Ad Category Distribution<br>";
+  if (trendTitle) trendTitle.textContent = "Zone Visits";
+  if (trendSubtitle) trendSubtitle.textContent = "Foot traffic over selected period";
+  if (breakdownTitle) breakdownTitle.textContent = "By Department";
+  if (breakdownSubtitle) breakdownSubtitle.textContent = "Visit share · hover slice for details";
+  setTableHeaders(["Time Bucket", "Visits", "Active Users"]);
   const trendRows = (data.trend || []).map((row) => ({
     bucket: row.bucket,
     visits: row.visits ?? 0,
     activeUsers: row.activeUsers ?? 0,
-    impressions: "-",
   }));
-  renderTableRows(trendRows, "user");
-  const adRuns = (adData.topAds || []).slice(0, 12).map((row) => {
-    const fullPath = row.adPath || "Unknown";
-    const shortName = fullPath.split("/").pop() || fullPath;
-    return {
-      adLabel: shortName.length > 18 ? `${shortName.slice(0, 18)}...` : shortName,
-      impressions: row.impressions ?? 0,
-    };
-  });
-  createTrendChart(adRuns, "ads");
-  createBreakdownChart(adData.byCategory || {});
+  renderTableRows(trendRows, [
+    { key: "bucket" },
+    { key: "visits" },
+    { key: "activeUsers" },
+  ]);
+  createTrendChart(trendRows, "user");
+  createBreakdownChart(data.categoryVisits || {});
 }
 
 async function loadAdWise() {
+  setKpiVisibility(false);
+  setTrendChartMode("ads");
   const qs = buildQuery();
   const response = await fetch(`/api/stats/ad-wise?${qs}`);
   if (!response.ok) throw new Error("Failed to load ad-wise stats");
   const data = await response.json();
-  kpiUsers.textContent = "0";
-  kpiVisits.textContent = "0";
+  const topAds = data.topAds || [];
   kpiImpressions.textContent = data.totals?.totalImpressions || 0;
   kpiUniqueAds.textContent = data.totals?.uniqueAds || 0;
-  detailTitle.textContent = "Top Ads";
-  trendTitle.innerHTML = "Ad Impressions Trend<br>";
-  breakdownTitle.innerHTML = "Ad Category Split<br>";
-  renderTopAdsAsRows(data.topAds || []);
-  let trendRows = (data.trend || []).map((row) => ({
-    bucket: row.bucket,
+  detailTitle.textContent = "Ad Run Counts";
+  if (trendTitle) trendTitle.textContent = "Runs per Ad";
+  if (trendSubtitle)
+    trendSubtitle.textContent = "How many times each creative was displayed";
+  if (breakdownTitle) breakdownTitle.textContent = "By Category";
+  if (breakdownSubtitle) breakdownSubtitle.textContent = "Impression share · hover slice for details";
+  setTableHeaders(["Ad", "Times run"]);
+  const adRows = topAds.map((row) => ({
+    name: shortAdLabel(row.adPath, 56),
     impressions: row.impressions ?? 0,
   }));
-  try {
-    const overallTrend = await fetchOverallTrend("ad");
-    trendRows = (overallTrend || []).map((row) => ({
-      bucket: row.bucket,
-      impressions: row.impressions ?? 0,
-    }));
-  } catch (err) {
-    console.warn("Using filtered trend fallback for ad chart", err);
-  }
-  createTrendChart(trendRows, "ad");
+  renderTableRows(
+    adRows.length
+      ? adRows
+      : [{ name: "No ads in range", impressions: 0 }],
+    [{ key: "name" }, { key: "impressions" }]
+  );
+  createAdRunsChart(topAds);
   createBreakdownChart(data.byCategory || {});
 }
 
@@ -364,5 +685,14 @@ tabAd.addEventListener("click", () => {
 applyBtn.addEventListener("click", refresh);
 
 initTimezones();
+initFiltersUI();
 activeTab();
 refresh();
+
+if (!window.__statsChartResizeBound) {
+  window.__statsChartResizeBound = true;
+  window.addEventListener("resize", () => {
+    trendChartInstance?.resize();
+    breakdownChartInstance?.resize();
+  });
+}

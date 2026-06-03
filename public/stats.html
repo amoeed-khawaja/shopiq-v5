@@ -2,119 +2,640 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Statistics Dashboard</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Statistics Dashboard — ShopIQ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a12" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    body { background: radial-gradient(circle at top, #0b1220, #060a12); color: #e2e8f0; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
-    * { box-sizing: border-box; }
-    .stats-wrap { max-width: 1220px; margin: 1.2rem auto 2rem; padding: 0 1rem; overflow-x: hidden; }
-    .stats-header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
-    .title-block h1 { font-size: 1.7rem; margin: 0 0 0.2rem; }
-    .title-block p { margin: 0; color: #94a3b8; font-size: 0.95rem; }
-    .nav-links { display: flex; gap: 0.8rem; }
-    .nav-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
-    .tabs { display: flex; gap: 0.5rem; margin: 1rem 0; }
-    .tab-btn { border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 0.6rem 0.95rem; cursor: pointer; transition: all .2s ease; }
-    .tab-btn:hover { border-color: #38bdf8; }
-    .tab-btn.active { background: linear-gradient(90deg, #0369a1, #0284c7); border-color: #0284c7; }
-    .filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 0.8rem; margin-bottom: 1rem; padding: 0.9rem; border: 1px solid #1e293b; border-radius: 12px; background: rgba(15, 23, 42, 0.7); }
-    .filters label { display: flex; flex-direction: column; font-size: 0.85rem; gap: 0.35rem; color: #94a3b8; }
-    .filters input, .filters select, .filters button { width: 100%; min-width: 0; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; border-radius: 8px; padding: 0.5rem 0.6rem; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 0.8rem; margin-bottom: 1rem; }
-    .kpi { border: 1px solid #1e293b; border-radius: 12px; padding: 0.95rem; background: linear-gradient(165deg, rgba(15, 23, 42, 0.95), rgba(11, 18, 32, 0.95)); }
-    .kpi .label { color: #94a3b8; font-size: 0.84rem; }
-    .kpi .value { color: #f8fafc; font-size: 1.45rem; font-weight: 700; margin-top: 0.28rem; }
-    .panel { border: 1px solid #1e293b; border-radius: 12px; padding: 1rem; background: rgba(11, 18, 32, 0.9); margin-bottom: 1rem; overflow: hidden; }
-    .panel h3 { margin: 0 0 0.8rem; font-size: 1rem; }
-    .chart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
-    .chart-box { height: 300px; position: relative; overflow: hidden; }
-    .chart-box canvas { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; display: block; }
-    .table-scroll { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 620px; }
-    th, td { border-bottom: 1px solid #1e293b; padding: 0.5rem; text-align: left; }
+    :root {
+      --stats-bg: #060a12;
+      --stats-surface: rgba(15, 23, 42, 0.72);
+      --stats-surface-solid: #0f172a;
+      --stats-border: rgba(51, 65, 85, 0.55);
+      --stats-text: #f1f5f9;
+      --stats-muted: #94a3b8;
+      --stats-dim: #64748b;
+      --stats-accent: #38bdf8;
+      --stats-accent-2: #fbbf24;
+      --stats-radius: 14px;
+      --stats-radius-lg: 18px;
+      --stats-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --stats-gap: clamp(0.75rem, 2vw, 1.15rem);
+      --stats-max: 1280px;
+    }
+
+    .stats-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: clamp(1rem, 3vw, 2rem) clamp(0.85rem, 4vw, 1.5rem);
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--stats-text);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(251, 191, 36, 0.06), transparent),
+        var(--stats-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stats-page * { box-sizing: border-box; }
+
+    .stats-shell {
+      max-width: var(--stats-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--stats-gap);
+    }
+
+    /* Header */
+    .stats-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .stats-brand { flex: 1 1 220px; min-width: 0; }
+    .stats-brand h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .stats-brand p {
+      margin: 0.35rem 0 0;
+      color: var(--stats-muted);
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      max-width: 36ch;
+    }
+    .stats-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .stats-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--stats-border);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--stats-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .stats-nav a:hover {
+      border-color: var(--stats-accent);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-1px);
+    }
+    .stats-nav a:focus-visible {
+      outline: 2px solid var(--stats-accent);
+      outline-offset: 2px;
+    }
+
+    /* Tabs */
+    .stats-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: var(--stats-radius);
+      border: 1px solid var(--stats-border);
+      background: var(--stats-surface);
+      backdrop-filter: blur(12px);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--stats-muted);
+      border-radius: 10px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--stats-text); }
+    .tab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--stats-accent);
+      outline-offset: 2px;
+    }
+
+    /* Filters */
+    .filters-panel {
+      padding: clamp(0.85rem, 2vw, 1.15rem);
+      border-radius: var(--stats-radius-lg);
+      border: 1px solid var(--stats-border);
+      background: var(--stats-surface);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--stats-shadow);
+    }
+    .filters-panel__title {
+      margin: 0 0 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stats-dim);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    .filters label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--stats-muted);
+      min-width: 0;
+    }
+    .filters label.is-custom { display: none; }
+    .filters.filters--custom label.is-custom { display: flex; }
+    .filters label.is-apply { grid-column: span 1; }
+    .filters input,
+    .filters select {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--stats-border);
+      background: var(--stats-surface-solid);
+      color: var(--stats-text);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.88rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .filters input:focus,
+    .filters select:focus {
+      outline: none;
+      border-color: var(--stats-accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .filters .apply-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.3);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .filters .apply-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 1.05rem;
+      border-radius: var(--stats-radius);
+      border: 1px solid var(--stats-border);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.9), rgba(8, 14, 26, 0.95));
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--stats-accent), transparent);
+      opacity: 0.7;
+    }
+    .kpi[data-kpi="impressions"]::before,
+    .kpi[data-kpi="ads"]::before {
+      background: linear-gradient(90deg, var(--stats-accent-2), transparent);
+    }
+    .kpi .label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--stats-muted);
+      letter-spacing: 0.02em;
+    }
+    .kpi .value {
+      margin-top: 0.35rem;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    /* Charts */
+    .analytics-charts { min-width: 0; }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--stats-gap);
+      align-items: stretch;
+    }
+    .chart-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 340px;
+      border-radius: var(--stats-radius-lg);
+      border: 1px solid var(--stats-border);
+      background: linear-gradient(165deg, rgba(17, 24, 39, 0.92), rgba(8, 14, 26, 0.98));
+      box-shadow: var(--stats-shadow);
+      overflow: visible;
+    }
+    .chart-card__head {
+      display: flex;
+      gap: 0.7rem;
+      padding: 1rem 1.1rem 0.8rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    }
+    .chart-card__accent {
+      width: 3px;
+      min-height: 2rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .chart-card--trend .chart-card__accent {
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+    }
+    .chart-card--ads .chart-card__accent {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+    }
+    .chart-card--ads .chart-canvas-wrap {
+      min-height: min(300px, 50vh);
+      height: min(300px, 50vh);
+    }
+    .chart-card--breakdown .chart-card__accent {
+      background: linear-gradient(180deg, #fbbf24, #ea580c);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+    }
+    .chart-card__head h3 {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+    .chart-card__sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.76rem;
+      color: var(--stats-dim);
+      line-height: 1.4;
+    }
+    .chart-card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0.8rem 1rem 1rem;
+      min-height: 0;
+      min-width: 0;
+    }
+    .chart-canvas-wrap {
+      flex: 1;
+      min-height: min(240px, 42vh);
+      height: min(240px, 42vh);
+      min-width: 0;
+      position: relative;
+    }
+    .chart-canvas-wrap canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .breakdown-chart-wrap {
+      flex: 0 0 auto;
+      height: min(200px, 38vh);
+      min-height: 180px;
+      max-height: 220px;
+      position: relative;
+      overflow: visible;
+      cursor: pointer;
+    }
+    .breakdown-chart-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .breakdown-tooltip {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+      min-width: 140px;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(8, 14, 26, 0.97);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+    }
+    .breakdown-tooltip.visible {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.18s ease 0.1s;
+    }
+    .breakdown-tooltip-title {
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-bottom: 0.2rem;
+    }
+    .breakdown-legend {
+      margin-top: 0.6rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: min(120px, 22vh);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .breakdown-legend-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .breakdown-legend-item:hover,
+    .breakdown-legend-item.is-hovered {
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateX(2px);
+    }
+    .chart-card--breakdown .breakdown-legend-item:hover,
+    .chart-card--breakdown .breakdown-legend-item.is-hovered {
+      background: rgba(251, 191, 36, 0.12);
+    }
+    .breakdown-legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+    .breakdown-legend-label {
+      font-weight: 500;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .breakdown-legend-meta {
+      color: var(--stats-dim);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Data table */
+    .data-panel {
+      border-radius: var(--stats-radius-lg);
+      border: 1px solid var(--stats-border);
+      background: var(--stats-surface);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--stats-shadow);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .data-panel__head {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--stats-border);
+    }
+    .data-panel__head h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .data-table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .data-table th {
+      padding: 0.65rem 1rem;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--stats-dim);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid var(--stats-border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table tbody tr:hover td {
+      background: rgba(56, 189, 248, 0.05);
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Breakpoints */
+    @media (max-width: 1100px) {
+      .filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .filters label.is-apply {
+        grid-column: 1 / -1;
+      }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 900px) {
       .chart-grid { grid-template-columns: 1fr; }
-      .chart-box { height: 250px; }
-      .filters { grid-template-columns: 1fr 1fr; }
+      .chart-card { min-height: 300px; }
+      .stats-tabs { width: 100%; }
+      .tab-btn { flex: 1; text-align: center; }
     }
+
     @media (max-width: 640px) {
+      .stats-header { flex-direction: column; }
+      .stats-nav { width: 100%; }
+      .stats-nav a { flex: 1; justify-content: center; }
       .filters { grid-template-columns: 1fr; }
       .kpis { grid-template-columns: 1fr 1fr; }
+      .chart-canvas-wrap {
+        min-height: 220px;
+        height: 220px;
+      }
+      .chart-card--ads .chart-canvas-wrap {
+        min-height: 260px;
+        height: 260px;
+      }
+      .data-table { min-width: 100%; font-size: 0.82rem; }
+      .data-table th,
+      .data-table td { padding: 0.55rem 0.75rem; }
+    }
+
+    @media (max-width: 400px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="stats-wrap">
-    <div class="stats-header">
-      <div class="title-block">
-        <h1>Statistics Dashboard</h1>
-        <p>Live reporting for user activity and ad performance</p>
+<body class="stats-page">
+  <div class="stats-shell">
+    <header class="stats-header">
+      <div class="stats-brand">
+        <h1>Analytics</h1>
+        <p>Store traffic, zone visits, and ad performance for your selected period.</p>
       </div>
-      <div class="nav-links">
+      <nav class="stats-nav" aria-label="App navigation">
         <a href="index.html">Live Camera</a>
-        <a href="category.html" target="_blank">Ad Runner</a>
+        <a href="category.html" target="_blank" rel="noopener">Ad Runner</a>
+      </nav>
+    </header>
+
+    <div class="stats-tabs" role="tablist" aria-label="Report type">
+      <button id="tabUser" class="tab-btn active" role="tab" aria-selected="true" aria-controls="analyticsPanel">User Activity</button>
+      <button id="tabAd" class="tab-btn" role="tab" aria-selected="false" aria-controls="analyticsPanel">Ad-wise</button>
+    </div>
+
+    <section class="filters-panel" aria-label="Filters">
+      <p class="filters-panel__title">Time range</p>
+      <div class="filters" id="filtersForm">
+        <label>
+          Preset
+          <select id="preset">
+            <option value="day">Last 24 hours</option>
+            <option value="week">Last 7 days</option>
+            <option value="month">Last 30 days</option>
+            <option value="custom">Custom range</option>
+          </select>
+        </label>
+        <label>
+          Timezone
+          <select id="timezone"></select>
+        </label>
+        <label>
+          Day
+          <input id="day" type="date" />
+        </label>
+        <label class="is-custom">
+          From
+          <input id="from" type="datetime-local" />
+        </label>
+        <label class="is-custom">
+          To
+          <input id="to" type="datetime-local" />
+        </label>
+        <label class="is-apply">
+          <span aria-hidden="true">&nbsp;</span>
+          <button id="applyBtn" class="apply-btn" type="button">Apply filters</button>
+        </label>
       </div>
+    </section>
+
+    <div class="kpis" role="group" aria-label="Key metrics">
+      <div class="kpi" data-kpi="users"><div class="label">Active Users</div><div id="kpiUsers" class="value">0</div></div>
+      <div class="kpi" data-kpi="visits"><div class="label">Zone Visits</div><div id="kpiVisits" class="value">0</div></div>
+      <div class="kpi" data-kpi="impressions"><div class="label">Ad Impressions</div><div id="kpiImpressions" class="value">0</div></div>
+      <div class="kpi" data-kpi="ads"><div class="label">Unique Ads</div><div id="kpiUniqueAds" class="value">0</div></div>
     </div>
 
-    <div class="tabs">
-      <button id="tabUser" class="tab-btn active">User Activity</button>
-      <button id="tabAd" class="tab-btn">Ad-wise</button>
-    </div>
-
-    <div class="filters">
-      <label>Preset
-        <select id="preset">
-          <option value="day">Daily (last 24h)</option>
-          <option value="week">Weekly (last 7d)</option>
-          <option value="month">Monthly (last 30d)</option>
-          <option value="custom">Custom Range</option>
-        </select>
-      </label>
-      <label>Timezone
-        <select id="timezone"></select>
-      </label>
-      <label>Day
-        <input id="day" type="date" />
-      </label>
-      <label>From
-        <input id="from" type="datetime-local" />
-      </label>
-      <label>To
-        <input id="to" type="datetime-local" />
-      </label>
-      <label style="justify-content:flex-end;">
-        <button id="applyBtn" class="tab-btn active" type="button">Apply Filters</button>
-      </label>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi"><div class="label">Active Users</div><div id="kpiUsers" class="value">0</div></div>
-      <div class="kpi"><div class="label">Zone Visits</div><div id="kpiVisits" class="value">0</div></div>
-      <div class="kpi"><div class="label">Ad Impressions</div><div id="kpiImpressions" class="value">0</div></div>
-      <div class="kpi"><div class="label">Unique Ads</div><div id="kpiUniqueAds" class="value">0</div></div>
-    </div>
-
-    <div class="chart-grid">
-      <div class="panel chart-box">
-        <h3 id="trendTitle">Trend<br></h3>
-        <canvas id="trendChart"></canvas>
+    <section class="analytics-charts" id="analyticsPanel" role="tabpanel" aria-label="Charts">
+      <div class="chart-grid">
+        <article class="chart-card chart-card--trend" id="trendChartCard">
+          <header class="chart-card__head">
+            <span class="chart-card__accent" aria-hidden="true"></span>
+            <div>
+              <h3 id="trendTitle">Trend</h3>
+              <p class="chart-card__sub" id="trendSubtitle">Activity over selected period</p>
+            </div>
+          </header>
+          <div class="chart-card__body">
+            <div class="chart-canvas-wrap">
+              <canvas id="trendChart" aria-label="Trend chart"></canvas>
+            </div>
+          </div>
+        </article>
+        <article class="chart-card chart-card--breakdown">
+          <header class="chart-card__head">
+            <span class="chart-card__accent" aria-hidden="true"></span>
+            <div>
+              <h3 id="breakdownTitle">Breakdown</h3>
+              <p class="chart-card__sub" id="breakdownSubtitle">Share by category</p>
+            </div>
+          </header>
+          <div class="chart-card__body">
+            <div class="breakdown-chart-wrap" id="breakdownChartWrap">
+              <canvas id="breakdownChart" aria-label="Breakdown chart"></canvas>
+              <div id="breakdownTooltip" class="breakdown-tooltip" role="tooltip" aria-hidden="true"></div>
+            </div>
+            <div id="breakdownLegend" class="breakdown-legend" aria-label="Chart legend"></div>
+          </div>
+        </article>
       </div>
-      <div class="panel chart-box">
-        <h3 id="breakdownTitle">Breakdown<br></h3>
-        <canvas id="breakdownChart"></canvas>
-      </div>
-    </div>
+    </section>
 
-    <div class="panel">
-      <h3 id="detailTitle">Detailed Table</h3>
+    <section class="data-panel" aria-label="Detail data">
+      <div class="data-panel__head">
+        <h3 id="detailTitle">Detailed data</h3>
+      </div>
       <div class="table-scroll">
-        <table>
-          <thead><tr><th>Bucket / Name</th><th>Visits</th><th>Active Users</th><th>Impressions</th></tr></thead>
+        <table class="data-table">
+          <thead id="detailHead"><tr><th>Bucket</th><th>Visits</th><th>Active Users</th></tr></thead>
           <tbody id="detailBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="stats.js"></script>

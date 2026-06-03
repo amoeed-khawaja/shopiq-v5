@@ -146,17 +146,32 @@ The server will:
 
 - Check for required ML model files
 - Automatically download missing models from GitHub (first run only)
-- Start listening on `http://localhost:3001` (or port 3001 if 3000 is busy)
+- Start listening on `http://localhost:3002` (or `PORT` from `.env`)
 
 4. **Access the application**:
-   - Main page: `http://localhost:3001`
-   - Category monitor: `http://localhost:3001/category.html`
+   - Main page: `http://localhost:3002`
+   - Category monitor: `http://localhost:3002/category.html`
+   - Stats dashboard: `http://localhost:3002/stats.html`
+
+5. **Optional — Supabase** (recommended for stats and production):
+   - Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
+   - Apply SQL in `migrations/` to your Supabase project
+
+### Deploy on Vercel
+
+The repo includes `vercel.json`, a single API handler (`api/server.js`), and `npm run vercel-build` to copy ads into `public/asset/`.
+
+1. Import the repo on [Vercel](https://vercel.com/new)
+2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in project env vars
+3. Deploy
+
+See **[VERCEL_DEPLOY.md](./VERCEL_DEPLOY.md)** for full steps, architecture, and troubleshooting.
 
 ## 📖 Usage
 
 ### Initial Setup
 
-1. Open `http://localhost:3001` in your browser
+1. Open `http://localhost:3002` in your browser
 2. Allow camera access when prompted
 3. Wait for models to load (first time only, ~10-20 seconds)
 4. Models will be cached in `public/models/` for future use

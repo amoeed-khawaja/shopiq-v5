@@ -21,19 +21,27 @@ function appendZoneLog(text) {
 let users = []; // loaded from server: [{id, descriptors: [[...], ...]}, ...]
 const MATCH_KNOWN_THRESHOLD = 0.5;
 const MATCH_UNKNOWN_THRESHOLD = 0.62;
-const MATCH_MARGIN = 0.06;
-const MIN_FACE_SCORE = 0.7;
-const MIN_FACE_AREA = 80 * 80;
-const TRACK_TTL_MS = 2500;
-const UNKNOWN_STABLE_FRAMES = 6;
-const TRACK_IOU_THRESHOLD = 0.2;
-const TRACK_DESCRIPTOR_THRESHOLD = 0.7;
+const MATCH_MARGIN = 0.05;
+const MIN_FACE_SCORE = 0.5;
+const MIN_FACE_AREA_FLOOR = 40 * 40;
+const MIN_FACE_AREA_RATIO = 0.0015;
+const TRACK_TTL_MS = 5000;
+const UNKNOWN_STABLE_FRAMES = 5;
+const TRACK_IOU_THRESHOLD = 0.12;
+const TRACK_DESCRIPTOR_THRESHOLD = 0.78;
+const TRACK_IOU_ONLY_MIN = 0.35;
 const AGE_WINDOW_SIZE = 10;
 const CATEGORY_STABLE_FRAMES = 4;
 const DESCRIPTOR_LEARN_COOLDOWN_MS = 15000;
 const DESCRIPTOR_DEDUPE_DISTANCE = 0.18;
 const MAX_DESCRIPTORS_PER_USER = 50;
+const DETECTION_INTERVAL = 80;
+const MAX_FACES_PER_FRAME = 30;
+const ZONE_ENTER_CONFIRM_FRAMES = 2;
+const ZONE_EXIT_CONFIRM_FRAMES = 2;
+const FACE_DETECTOR_MIN_CONFIDENCE = 0.32;
 
+let faceDetectorOptions = null;
 let trackIdCounter = 1;
 const tracks = new Map();
 
@@ -71,7 +79,19 @@ function zonesToDisplaySpace(apiZones, canvasWidth, canvasHeight) {
 }
 
 let zones = [];
-let lastZoneByKey = {}; // { [userId|"detection-N"]: zoneId|null }
+
+function minFaceAreaPixels() {
+  if (!canvas.width || !canvas.height) return MIN_FACE_AREA_FLOOR;
+  return Math.max(
+    MIN_FACE_AREA_FLOOR,
+    canvas.width * canvas.height * MIN_FACE_AREA_RATIO
+  );
+}
+
+function isQualityFace(detectionBox, faceScore) {
+  const faceArea = detectionBox.width * detectionBox.height;
+  return faceScore >= MIN_FACE_SCORE && faceArea >= minFaceAreaPixels();
+}
 
 // Age category definitions
 function getAgeCategory(age) {
@@ -161,6 +181,10 @@ async function init() {
     await faceapi.nets.faceLandmark68Net.loadFromUri("/models");
     await faceapi.nets.faceRecognitionNet.loadFromUri("/models");
     await faceapi.nets.ageGenderNet.loadFromUri("/models");
+    faceDetectorOptions = new faceapi.SsdMobilenetv1Options({
+      minConfidence: FACE_DETECTOR_MIN_CONFIDENCE,
+      maxResults: MAX_FACES_PER_FRAME,
+    });
     log.innerText = "Models loaded successfully!";
     await loadUsers();
     await startVideo();
@@ -201,8 +225,8 @@ async function startVideo() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: {
-        width: { ideal: 640 },
-        height: { ideal: 480 },
+        width: { ideal: 1280, min: 640 },
+        height: { ideal: 720, min: 480 },
         facingMode: "user",
       },
       audio: false,
@@ -230,93 +254,19 @@ async function startVideo() {
   }
 }
 
-function drawBox(
-  box,
-  label,
-  score,
-  age,
-  gender,
-  genderProbability,
-  ageCategory = null
-) {
+function drawBox(box) {
   const ctx = canvas.getContext("2d");
 
   // Calculate flipped x coordinate to match the flipped video
   // Video is flipped with CSS scaleX(-1), so we need to mirror x coordinates
   const flippedX = canvas.width - box.x - box.width;
 
-  // Draw bounding box with modern styling
   ctx.lineWidth = 3;
   ctx.strokeStyle = "#4ade80";
   ctx.shadowColor = "rgba(74, 222, 128, 0.5)";
   ctx.shadowBlur = 10;
   ctx.strokeRect(flippedX, box.y, box.width, box.height);
   ctx.shadowBlur = 0;
-
-  // Build label text - first line: user ID or status
-  let labelText = label;
-  if (score !== undefined && score > 0) {
-    labelText += ` (${score.toFixed(2)})`;
-  }
-
-  // Build age/gender/category text - second line
-  let ageGenderText = "";
-  if (age !== undefined && gender !== undefined) {
-    if (ageCategory) {
-      ageGenderText = `${gender} • ${ageCategory.category}`;
-    } else {
-      ageGenderText = `${gender}`;
-    }
-  }
-
-  // Calculate text dimensions
-  ctx.font = "bold 14px Arial";
-  const labelMetrics = ctx.measureText(labelText);
-  let maxWidth = labelMetrics.width;
-
-  if (ageGenderText) {
-    ctx.font = "12px Arial";
-    const ageGenderMetrics = ctx.measureText(ageGenderText);
-    maxWidth = Math.max(maxWidth, ageGenderMetrics.width);
-  }
-
-  const textWidth = maxWidth;
-  const textHeight = ageGenderText ? 40 : 20; // More height if showing age/gender
-
-  // Draw label background with rounded corners
-  ctx.fillStyle = "rgba(74, 222, 128, 0.95)";
-  const x = flippedX;
-  const y = box.y - textHeight - 2;
-  const w = textWidth + 16;
-  const h = textHeight;
-  const r = 8;
-
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-  ctx.fill();
-
-  // Draw label text (user ID/status)
-  ctx.fillStyle = "#fff";
-  ctx.font =
-    "bold 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-  ctx.fillText(labelText, flippedX + 8, box.y - textHeight + 18);
-
-  // Draw age/gender on second line if available
-  if (ageGenderText) {
-    ctx.font =
-      "13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-    ctx.fillText(ageGenderText, flippedX + 8, box.y - textHeight + 34);
-  }
 }
 
 function clearCanvas() {
@@ -371,32 +321,18 @@ function computeIoU(a, b) {
   return union > 0 ? interArea / union : 0;
 }
 
-function findTrackForDetection(box, descriptor, now) {
-  let bestTrack = null;
-  let bestScore = -Infinity;
-  for (const track of tracks.values()) {
-    if (now - track.lastSeen > TRACK_TTL_MS) continue;
-    const iou = computeIoU(box, track.lastBox);
-    if (iou < TRACK_IOU_THRESHOLD) continue;
-    const dist = euclideanDistance(descriptor, track.lastDescriptor);
-    if (dist > TRACK_DESCRIPTOR_THRESHOLD) continue;
-    const score = iou * 2 - dist;
-    if (score > bestScore) {
-      bestScore = score;
-      bestTrack = track;
-    }
-  }
-  return bestTrack;
+function scoreDetectionTrack(box, descriptor, track, now) {
+  if (now - track.lastSeen > TRACK_TTL_MS) return -Infinity;
+  const dist = euclideanDistance(descriptor, track.lastDescriptor);
+  const iou = computeIoU(box, track.lastBox);
+  const descriptorOk = dist <= TRACK_DESCRIPTOR_THRESHOLD;
+  const iouOk = iou >= TRACK_IOU_THRESHOLD;
+  if (!descriptorOk && !iouOk) return -Infinity;
+  if (!descriptorOk && iou < TRACK_IOU_ONLY_MIN) return -Infinity;
+  return (descriptorOk ? 1.2 - dist : 0) + iou * 2;
 }
 
-function ensureTrack(box, descriptor, now) {
-  const existing = findTrackForDetection(box, descriptor, now);
-  if (existing) {
-    existing.lastSeen = now;
-    existing.lastBox = box;
-    existing.lastDescriptor = descriptor;
-    return existing;
-  }
+function createTrack(box, descriptor, now) {
   const id = `track-${trackIdCounter++}`;
   const track = {
     id,
@@ -404,6 +340,7 @@ function ensureTrack(box, descriptor, now) {
     lastBox: box,
     lastDescriptor: descriptor,
     assignedUserId: null,
+    provisionalUserId: null,
     unknownFrames: 0,
     registrationRequested: false,
     ageSamples: [],
@@ -413,16 +350,192 @@ function ensureTrack(box, descriptor, now) {
     pendingCategoryFrames: 0,
     lastDescriptorSavedAt: 0,
     lastSavedDescriptor: null,
+    confirmedZoneId: null,
+    pendingEnterZoneId: null,
+    zoneEnterFrames: 0,
+    zoneOutsideFrames: 0,
   };
+  allocateProvisionalUserId(track);
   tracks.set(id, track);
   return track;
+}
+
+function updateTrackFromDetection(track, box, descriptor, now) {
+  track.lastSeen = now;
+  track.lastBox = box;
+  track.lastDescriptor = descriptor;
+  return track;
+}
+
+function assignDetectionsToTracks(resizedDetections, now) {
+  const pairs = [];
+  for (let i = 0; i < resizedDetections.length; i++) {
+    const det = resizedDetections[i];
+    const box = det.detection.box;
+    const descriptor = Array.from(det.descriptor);
+    for (const track of tracks.values()) {
+      const score = scoreDetectionTrack(box, descriptor, track, now);
+      if (score > -Infinity) pairs.push({ detIndex: i, track, score });
+    }
+  }
+  pairs.sort((a, b) => b.score - a.score);
+
+  const assignedDet = new Set();
+  const assignedTrackIds = new Set();
+  const detToTrack = new Map();
+
+  for (const p of pairs) {
+    if (assignedDet.has(p.detIndex) || assignedTrackIds.has(p.track.id)) continue;
+    assignedDet.add(p.detIndex);
+    assignedTrackIds.add(p.track.id);
+    detToTrack.set(p.detIndex, p.track);
+  }
+
+  const results = [];
+  for (let i = 0; i < resizedDetections.length; i++) {
+    const det = resizedDetections[i];
+    const box = det.detection.box;
+    const descriptor = Array.from(det.descriptor);
+    let track = detToTrack.get(i);
+    if (track) updateTrackFromDetection(track, box, descriptor, now);
+    else track = createTrack(box, descriptor, now);
+    results.push({ det, track, box, descriptor });
+  }
+  return results;
+}
+
+function getFaceZonePoint(det, box) {
+  const positions = det.landmarks?.positions;
+  if (positions && positions.length > 30) {
+    const nose = positions[30];
+    return { x: canvas.width - nose.x, y: nose.y };
+  }
+  return {
+    x: canvas.width - box.x - box.width / 2,
+    y: box.y + box.height * 0.42,
+  };
+}
+
+function findZoneAtPoint(px, py) {
+  for (const z of zones) {
+    if (pointInPolygon(px, py, z.points)) return z;
+  }
+  return null;
+}
+
+function handleTrackZoneEnter(track, currentZone, recognitionState) {
+  const userId = getZoneUserId(track);
+  const ts = new Date().toISOString();
+  const zoneEventType = `enter_${recognitionState}`;
+  const zoneId = currentZone.id;
+  const zoneName = currentZone.name || zoneId;
+  const msg = `${userId} entered the zone [${zoneName}]`;
+  console.log(msg);
+  appendZoneLog(msg);
+  window.dispatchEvent(
+    new CustomEvent("zoneEnter", {
+      detail: {
+        userId,
+        zoneId,
+        zoneName: currentZone.name,
+        timestamp: ts,
+        event: zoneEventType,
+        recognitionState,
+      },
+    })
+  );
+  fetch("/api/zone-enter", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userId,
+      zoneId,
+      zoneName: currentZone.name,
+      timestamp: ts,
+      event: zoneEventType,
+      recognitionState,
+    }),
+  }).catch((e) => console.error("Zone log send failed", e));
+}
+
+function updateTrackZone(track, currentZone, recognitionState) {
+  const zoneId = currentZone ? currentZone.id : null;
+
+  if (!zoneId) {
+    if (track.confirmedZoneId) {
+      track.zoneOutsideFrames += 1;
+      if (track.zoneOutsideFrames >= ZONE_EXIT_CONFIRM_FRAMES) {
+        track.confirmedZoneId = null;
+        track.pendingEnterZoneId = null;
+        track.zoneEnterFrames = 0;
+        track.zoneOutsideFrames = 0;
+      }
+    } else {
+      track.pendingEnterZoneId = null;
+      track.zoneEnterFrames = 0;
+      track.zoneOutsideFrames = 0;
+    }
+    return;
+  }
+
+  track.zoneOutsideFrames = 0;
+  if (zoneId === track.confirmedZoneId) {
+    track.pendingEnterZoneId = null;
+    track.zoneEnterFrames = 0;
+    return;
+  }
+
+  if (track.pendingEnterZoneId === zoneId) {
+    track.zoneEnterFrames += 1;
+  } else {
+    track.pendingEnterZoneId = zoneId;
+    track.zoneEnterFrames = 1;
+  }
+
+  if (track.zoneEnterFrames >= ZONE_ENTER_CONFIRM_FRAMES) {
+    track.confirmedZoneId = zoneId;
+    track.pendingEnterZoneId = null;
+    track.zoneEnterFrames = 0;
+    handleTrackZoneEnter(track, currentZone, recognitionState);
+  }
+}
+
+function parseUserNumber(id) {
+  if (typeof id !== "string") return 0;
+  const match = id.match(/^user(\d+)$/i);
+  return match ? Number(match[1]) : 0;
+}
+
+function collectUsedUserIds() {
+  const used = new Set();
+  for (const u of users) {
+    if (u.id) used.add(u.id);
+  }
+  for (const track of tracks.values()) {
+    if (track.assignedUserId) used.add(track.assignedUserId);
+    if (track.provisionalUserId) used.add(track.provisionalUserId);
+  }
+  return used;
+}
+
+function allocateProvisionalUserId(track) {
+  if (track.provisionalUserId) return track.provisionalUserId;
+  let maxNum = 0;
+  for (const id of collectUsedUserIds()) {
+    maxNum = Math.max(maxNum, parseUserNumber(id));
+  }
+  track.provisionalUserId = `user${maxNum + 1}`;
+  return track.provisionalUserId;
+}
+
+function getZoneUserId(track) {
+  return track.assignedUserId || allocateProvisionalUserId(track);
 }
 
 function pruneStaleTracks(now) {
   for (const [id, track] of tracks.entries()) {
     if (now - track.lastSeen > TRACK_TTL_MS) {
       tracks.delete(id);
-      delete lastZoneByKey[id];
     }
   }
 }
@@ -587,7 +700,6 @@ function registerNewUser(track, descriptor) {
 let processing = false;
 let lastUserCount = 0;
 let lastDetectionTime = 0;
-const DETECTION_INTERVAL = 200; // Run detection every 200ms for smoother updates
 let lastBoxes = []; // Cache previous boxes for smooth interpolation
 
 async function detectLoop() {
@@ -613,15 +725,7 @@ async function detectLoop() {
       clearCanvas();
       drawZones();
       for (const cached of lastBoxes) {
-        drawBox(
-          cached.box,
-          cached.label,
-          cached.score,
-          cached.age,
-          cached.gender,
-          cached.genderProbability,
-          cached.ageCategory
-        );
+        drawBox(cached.box);
       }
     }
     requestAnimationFrame(detectLoop);
@@ -635,15 +739,7 @@ async function detectLoop() {
       clearCanvas();
       drawZones();
       for (const cached of lastBoxes) {
-        drawBox(
-          cached.box,
-          cached.label,
-          cached.score,
-          cached.age,
-          cached.gender,
-          cached.genderProbability,
-          cached.ageCategory
-        );
+        drawBox(cached.box);
       }
     }
     requestAnimationFrame(detectLoop);
@@ -657,14 +753,12 @@ async function detectLoop() {
     // Run detection asynchronously without blocking the animation loop
     const runDetection = async () => {
       try {
-        // Detect faces with landmarks, descriptors, age and gender
         const detections = await faceapi
-          .detectAllFaces(video)
+          .detectAllFaces(video, faceDetectorOptions)
           .withFaceLandmarks()
           .withFaceDescriptors()
           .withAgeAndGender();
 
-        // Resize detections to match canvas dimensions
         const resizedDetections = faceapi.resizeResults(detections || [], {
           width: canvas.width,
           height: canvas.height,
@@ -672,146 +766,83 @@ async function detectLoop() {
 
         clearCanvas();
         drawZones();
-        lastBoxes = []; // Clear cached boxes
+        lastBoxes = [];
 
         if (resizedDetections && resizedDetections.length > 0) {
-          // Update current detections with age categories
           currentDetections = [];
-          pruneStaleTracks(Date.now());
+          const frameNow = Date.now();
+          pruneStaleTracks(frameNow);
+          const assigned = assignDetectionsToTracks(resizedDetections, frameNow);
 
-          for (let i = 0; i < resizedDetections.length; i++) {
-            const det = resizedDetections[i];
-            const box = det.detection.box;
-            const descriptor = Array.from(det.descriptor);
+          for (const { det, track, box, descriptor } of assigned) {
             const faceScore = det.detection?.score ?? 0;
-            const faceArea = box.width * box.height;
-            const isQualityFace =
-              faceScore >= MIN_FACE_SCORE && faceArea >= MIN_FACE_AREA;
-            const track = ensureTrack(box, descriptor, Date.now());
-            const match = isQualityFace
-              ? findBestMatchAdvanced(descriptor)
-              : { state: "uncertain", distance: Infinity, user: null };
+            const qualityFace = isQualityFace(box, faceScore);
+            const match = findBestMatchAdvanced(descriptor);
 
-            // Extract age and gender information
             const age = det.age;
             const gender = det.gender;
             const genderProbability = det.genderProbability;
 
-            // Get stabilized age category
             const ageState = updateTrackAgeAndCategory(track, age);
             const stabilizedAge =
               ageState && typeof ageState.age === "number" ? ageState.age : age;
             const ageCategory = ageState ? ageState.category : null;
 
-            // Track detection with category and gender
             if (ageCategory) {
               currentDetections.push({
                 age: Math.round(stabilizedAge),
                 category: ageCategory.category,
                 ageGroup: ageCategory.ageGroup,
-                gender: gender, // Include gender for category-specific ads
-                timestamp: Date.now(),
+                gender: gender,
+                timestamp: frameNow,
               });
+            } else if (typeof age === "number" && !Number.isNaN(age)) {
+              const quickCategory = getAgeCategory(Math.round(age));
+              if (quickCategory) {
+                currentDetections.push({
+                  age: Math.round(age),
+                  category: quickCategory.category,
+                  ageGroup: quickCategory.ageGroup,
+                  gender: gender,
+                  timestamp: frameNow,
+                });
+              }
             }
 
-            let label, score;
             let recognitionState = "unknown";
             if (match.state === "known" && match.user) {
               track.assignedUserId = match.user.id;
               track.unknownFrames = 0;
-              label = track.assignedUserId;
-              score = match.distance;
               recognitionState = "known";
-              if (isQualityFace) {
+              if (qualityFace) {
                 maybeLearnDescriptor(track, match.distance, descriptor);
               }
             } else if (track.assignedUserId) {
-              // Keep identity stable for already-known person even on noisy frames.
               track.unknownFrames = 0;
-              label = track.assignedUserId;
-              score = 0;
               recognitionState = "known_memory";
-            } else if (match.state === "unknown" && isQualityFace) {
+            } else if (match.state === "unknown" && qualityFace) {
               track.unknownFrames += 1;
-              label = "observing...";
-              score = 0;
               recognitionState = "unknown";
               if (track.unknownFrames >= UNKNOWN_STABLE_FRAMES) {
-                registerNewUser(track, descriptor); // non-blocking with guard
-                label = "registering...";
+                registerNewUser(track, descriptor);
+              }
+            } else if (match.state === "uncertain") {
+              recognitionState = "uncertain";
+              if (qualityFace && track.unknownFrames > 0) {
+                track.unknownFrames += 1;
               }
             } else {
-              // uncertain case: avoid binding and avoid registration
               track.unknownFrames = 0;
-              label = "uncertain";
-              score = 0;
               recognitionState = "uncertain";
             }
 
-            // Zone: face point in display space (mirrored X), test point-in-polygon
-            const faceCenterX = canvas.width - box.x - box.width / 2;
-            const faceCenterY = box.y + box.height / 2;
-            let currentZone = null;
-            for (const z of zones) {
-              if (pointInPolygon(faceCenterX, faceCenterY, z.points)) {
-                currentZone = z;
-                break;
-              }
-            }
-            const key = track.assignedUserId || track.id || "detection-" + i;
-            const lastZoneId = lastZoneByKey[key];
-            const currentZoneId = currentZone ? currentZone.id : null;
-            if (currentZoneId && currentZoneId !== lastZoneId) {
-              const userId = track.assignedUserId || "guest";
-              const ts = new Date().toISOString();
-              const zoneEventType = `enter_${recognitionState}`;
-              const zoneLabel = currentZone.name || currentZoneId;
-              const categoryLabel = currentZone.zone_category ? ` (${currentZone.zone_category})` : "";
-              const msg = `${userId} entered ${zoneLabel}${categoryLabel} [${zoneEventType}] at ${ts}`;
-              console.log(msg);
-              appendZoneLog(msg);
-              window.dispatchEvent(
-                new CustomEvent("zoneEnter", {
-                  detail: {
-                    userId,
-                    zoneId: currentZoneId,
-                    zoneName: currentZone.name,
-                    timestamp: ts,
-                    event: zoneEventType,
-                    recognitionState,
-                  },
-                })
-              );
-              fetch("/api/zone-enter", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  userId,
-                  zoneId: currentZoneId,
-                  zoneName: currentZone.name,
-                  timestamp: ts,
-                  event: zoneEventType,
-                  recognitionState,
-                }),
-              }).catch((e) => console.error("Zone log send failed", e));
-            }
-            if (currentZoneId !== lastZoneId) lastZoneByKey[key] = currentZoneId;
+            const zonePoint = getFaceZonePoint(det, box);
+            const currentZone = findZoneAtPoint(zonePoint.x, zonePoint.y);
+            updateTrackZone(track, currentZone, recognitionState);
 
-            // Draw box with age, gender, and category info
-            drawBox(
-              box,
-              label,
-              score,
-              stabilizedAge,
-              gender,
-              genderProbability,
-              ageCategory
-            );
-            // Cache for smooth updates
+            drawBox(box);
             lastBoxes.push({
               box,
-              label,
-              score,
               age,
               gender,
               genderProbability,

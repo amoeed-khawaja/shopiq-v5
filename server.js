@@ -70,6 +70,43 @@ function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
+/** Copy bundled data/*.json into /tmp on cold start so demos work without prior writes. */
+function bootstrapVercelData() {
+  if (!IS_VERCEL) return;
+  ensureDataDir();
+  const seedFiles = [
+    "users.json",
+    "zone_events.json",
+    "zones.json",
+    "ad_impressions.json",
+    "ad_reinforcement_model.json",
+  ];
+  for (const name of seedFiles) {
+    const dest = path.join(DATA_DIR, name);
+    const src = path.join(SOURCE_DATA_DIR, name);
+    if (!fs.existsSync(dest) && fs.existsSync(src)) {
+      fs.copyFileSync(src, dest);
+    }
+  }
+}
+
+let vercelSyncTimer = null;
+let vercelSyncInFlight = false;
+
+function scheduleSyncToSupabase() {
+  if (!IS_VERCEL || !useSupabase) return;
+  if (vercelSyncTimer) clearTimeout(vercelSyncTimer);
+  vercelSyncTimer = setTimeout(async () => {
+    if (vercelSyncInFlight) return;
+    vercelSyncInFlight = true;
+    try {
+      await syncToSupabase();
+    } finally {
+      vercelSyncInFlight = false;
+    }
+  }, 8000);
+}
+
 function loadArrayFromFirstAvailable(paths) {
   const seen = new Set();
   for (const p of paths) {
@@ -132,6 +169,7 @@ function loadUsersFromFile() {
 function persistUsersToFile() {
   ensureDataDir();
   fs.writeFileSync(DATA_USERS_FILE, JSON.stringify(usersStore, null, 2), "utf8");
+  scheduleSyncToSupabase();
 }
 
 function loadZoneEventsFromFile() {
@@ -150,6 +188,7 @@ function loadZoneEventsFromFile() {
 function persistZoneEventsToFile() {
   ensureDataDir();
   fs.writeFileSync(DATA_ZONE_EVENTS_FILE, JSON.stringify(zoneEventsBuffer, null, 2), "utf8");
+  scheduleSyncToSupabase();
 }
 
 function loadAdImpressionsFromFile() {
@@ -168,6 +207,7 @@ function loadAdImpressionsFromFile() {
 function persistAdImpressionsToFile() {
   ensureDataDir();
   fs.writeFileSync(DATA_AD_IMPRESSIONS_FILE, JSON.stringify(adImpressionsBuffer, null, 2), "utf8");
+  scheduleSyncToSupabase();
 }
 
 const DEFAULT_ZONES = [
@@ -230,8 +270,10 @@ function loadZonesFromFile() {
 function persistZonesToFile() {
   ensureDataDir();
   fs.writeFileSync(DATA_ZONES_FILE, JSON.stringify(zonesStore, null, 2), "utf8");
+  scheduleSyncToSupabase();
 }
 
+bootstrapVercelData();
 loadUsersFromFile();
 loadZoneEventsFromFile();
 loadZonesFromFile();
@@ -626,6 +668,70 @@ function bucketForTimestamp(ts, preset) {
   return d.toISOString().slice(0, 13) + ":00"; // hourly buckets
 }
 
+function fillAdTrendBuckets(from, to, preset, byBucket) {
+  const trend = [];
+  const end = new Date(to);
+  if (preset === "month" || preset === "week") {
+    const cursor = new Date(from);
+    cursor.setUTCHours(0, 0, 0, 0);
+    const endDay = new Date(end);
+    endDay.setUTCHours(0, 0, 0, 0);
+    while (cursor <= endDay) {
+      const bucket = cursor.toISOString().slice(0, 10);
+      trend.push({ bucket, impressions: byBucket[bucket] || 0 });
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    return trend;
+  }
+  const cursor = new Date(from);
+  cursor.setUTCMinutes(0, 0, 0);
+  const endHour = new Date(end);
+  endHour.setUTCMinutes(0, 0, 0);
+  while (cursor <= endHour) {
+    const bucket = cursor.toISOString().slice(0, 13) + ":00";
+    trend.push({ bucket, impressions: byBucket[bucket] || 0 });
+    cursor.setUTCHours(cursor.getUTCHours() + 1);
+  }
+  return trend;
+}
+
+function fillUserTrendBuckets(from, to, preset, byBucket) {
+  const trend = [];
+  const end = new Date(to);
+  if (preset === "month" || preset === "week") {
+    const cursor = new Date(from);
+    cursor.setUTCHours(0, 0, 0, 0);
+    const endDay = new Date(end);
+    endDay.setUTCHours(0, 0, 0, 0);
+    while (cursor <= endDay) {
+      const bucket = cursor.toISOString().slice(0, 10);
+      const entry = byBucket[bucket];
+      trend.push({
+        bucket,
+        visits: entry?.visits || 0,
+        activeUsers: entry?.uniqueUsers ? entry.uniqueUsers.size : 0,
+      });
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    return trend;
+  }
+  const cursor = new Date(from);
+  cursor.setUTCMinutes(0, 0, 0);
+  const endHour = new Date(end);
+  endHour.setUTCMinutes(0, 0, 0);
+  while (cursor <= endHour) {
+    const bucket = cursor.toISOString().slice(0, 13) + ":00";
+    const entry = byBucket[bucket];
+    trend.push({
+      bucket,
+      visits: entry?.visits || 0,
+      activeUsers: entry?.uniqueUsers ? entry.uniqueUsers.size : 0,
+    });
+    cursor.setUTCHours(cursor.getUTCHours() + 1);
+  }
+  return trend;
+}
+
 function withinRange(isoTs, from, to) {
   const t = new Date(isoTs).getTime();
   return !Number.isNaN(t) && t >= from.getTime() && t <= to.getTime();
@@ -766,13 +872,7 @@ app.get("/api/stats/user-activity", async (req, res) => {
       byBucket[bucket].visits += 1;
       if (ev.user_id && ev.user_id !== "guest") byBucket[bucket].uniqueUsers.add(ev.user_id);
     }
-    const trend = Object.entries(byBucket)
-      .sort((a, b) => (a[0] > b[0] ? 1 : -1))
-      .map(([bucket, v]) => ({
-        bucket,
-        visits: v.visits,
-        activeUsers: v.uniqueUsers.size,
-      }));
+    const trend = fillUserTrendBuckets(from, to, preset, byBucket);
 
     return res.json({
       from: from.toISOString(),
@@ -814,9 +914,7 @@ app.get("/api/stats/ad-wise", async (req, res) => {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 20)
       .map(([adPath, count]) => ({ adPath, impressions: count }));
-    const trend = Object.entries(byBucket)
-      .sort((a, b) => (a[0] > b[0] ? 1 : -1))
-      .map(([bucket, impressionsCount]) => ({ bucket, impressions: impressionsCount }));
+    const trend = fillAdTrendBuckets(from, to, preset, byBucket);
 
     return res.json({
       from: from.toISOString(),
